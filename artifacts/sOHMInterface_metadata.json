@@ -1,0 +1,54 @@
+{
+	"compiler": {
+		"version": "0.5.17+commit.d19bba13"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"constant": true,
+				"inputs": [],
+				"name": "circulatingSupply",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"payable": false,
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"methods": {}
+		},
+		"userdoc": {
+			"methods": {},
+			"notice": "change from original contract"
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Olympus-DAO/contracts/governance/GovernorAlpha.sol": "sOHMInterface"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Olympus-DAO/contracts/governance/GovernorAlpha.sol": {
+			"keccak256": "0xffd2477d33ac3fa6dd96fa237c399ad65caa3d8d6a744c3831efaf794d2c71cb",
+			"urls": [
+				"bzz-raw://006e96fcb118b1040a5d6ae4a9ff8cca8e066123534f948df0f21172c5d8f6ed",
+				"dweb:/ipfs/QmRFwT6DD7Bjjk8qSLNfiizGf2p61MqMXSFiTHkdf5iBbw"
+			]
+		}
+	},
+	"version": 1
+}

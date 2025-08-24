@@ -1,0 +1,1799 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "Empty",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [],
+				"name": "EIP712DomainChanged",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "version",
+						"type": "uint8"
+					}
+				],
+				"name": "Initialized",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					}
+				],
+				"name": "ProposalCanceled",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "proposer",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address[]",
+						"name": "targets",
+						"type": "address[]"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256[]",
+						"name": "values",
+						"type": "uint256[]"
+					},
+					{
+						"indexed": false,
+						"internalType": "string[]",
+						"name": "signatures",
+						"type": "string[]"
+					},
+					{
+						"indexed": false,
+						"internalType": "bytes[]",
+						"name": "calldatas",
+						"type": "bytes[]"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "voteStart",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "voteEnd",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "description",
+						"type": "string"
+					}
+				],
+				"name": "ProposalCreated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					}
+				],
+				"name": "ProposalExecuted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "eta",
+						"type": "uint256"
+					}
+				],
+				"name": "ProposalQueued",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "oldProposalThreshold",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newProposalThreshold",
+						"type": "uint256"
+					}
+				],
+				"name": "ProposalThresholdSet",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "oldQuorumNumerator",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newQuorumNumerator",
+						"type": "uint256"
+					}
+				],
+				"name": "QuorumNumeratorUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "oldTimelock",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "newTimelock",
+						"type": "address"
+					}
+				],
+				"name": "TimelockChange",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "voter",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "support",
+						"type": "uint8"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "weight",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "reason",
+						"type": "string"
+					}
+				],
+				"name": "VoteCast",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "voter",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "support",
+						"type": "uint8"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "weight",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "reason",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "bytes",
+						"name": "params",
+						"type": "bytes"
+					}
+				],
+				"name": "VoteCastWithParams",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "oldVotingDelay",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newVotingDelay",
+						"type": "uint256"
+					}
+				],
+				"name": "VotingDelaySet",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "oldVotingPeriod",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newVotingPeriod",
+						"type": "uint256"
+					}
+				],
+				"name": "VotingPeriodSet",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "BALLOT_TYPEHASH",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "CLOCK_MODE",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "COUNTING_MODE",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "EXTENDED_BALLOT_TYPEHASH",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "targets",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "values",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "bytes[]",
+						"name": "calldatas",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "descriptionHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "cancel",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint8",
+						"name": "support",
+						"type": "uint8"
+					}
+				],
+				"name": "castVote",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint8",
+						"name": "support",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "v",
+						"type": "uint8"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "r",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "s",
+						"type": "bytes32"
+					}
+				],
+				"name": "castVoteBySig",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint8",
+						"name": "support",
+						"type": "uint8"
+					},
+					{
+						"internalType": "string",
+						"name": "reason",
+						"type": "string"
+					}
+				],
+				"name": "castVoteWithReason",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint8",
+						"name": "support",
+						"type": "uint8"
+					},
+					{
+						"internalType": "string",
+						"name": "reason",
+						"type": "string"
+					},
+					{
+						"internalType": "bytes",
+						"name": "params",
+						"type": "bytes"
+					}
+				],
+				"name": "castVoteWithReasonAndParams",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint8",
+						"name": "support",
+						"type": "uint8"
+					},
+					{
+						"internalType": "string",
+						"name": "reason",
+						"type": "string"
+					},
+					{
+						"internalType": "bytes",
+						"name": "params",
+						"type": "bytes"
+					},
+					{
+						"internalType": "uint8",
+						"name": "v",
+						"type": "uint8"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "r",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "s",
+						"type": "bytes32"
+					}
+				],
+				"name": "castVoteWithReasonAndParamsBySig",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "clock",
+				"outputs": [
+					{
+						"internalType": "uint48",
+						"name": "",
+						"type": "uint48"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "eip712Domain",
+				"outputs": [
+					{
+						"internalType": "bytes1",
+						"name": "fields",
+						"type": "bytes1"
+					},
+					{
+						"internalType": "string",
+						"name": "name",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "version",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "chainId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "verifyingContract",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "salt",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "extensions",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "targets",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "values",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "bytes[]",
+						"name": "calldatas",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "descriptionHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "execute",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "timepoint",
+						"type": "uint256"
+					}
+				],
+				"name": "getVotes",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "timepoint",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "params",
+						"type": "bytes"
+					}
+				],
+				"name": "getVotesWithParams",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "hasVoted",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "targets",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "values",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "bytes[]",
+						"name": "calldatas",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "descriptionHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "hashProposal",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "contract IVotesUpgradeable",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "contract TimelockControllerUpgradeable",
+						"name": "_timelock",
+						"type": "address"
+					}
+				],
+				"name": "initialize",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "name",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"name": "onERC1155BatchReceived",
+				"outputs": [
+					{
+						"internalType": "bytes4",
+						"name": "",
+						"type": "bytes4"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"name": "onERC1155Received",
+				"outputs": [
+					{
+						"internalType": "bytes4",
+						"name": "",
+						"type": "bytes4"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"name": "onERC721Received",
+				"outputs": [
+					{
+						"internalType": "bytes4",
+						"name": "",
+						"type": "bytes4"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					}
+				],
+				"name": "proposalDeadline",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					}
+				],
+				"name": "proposalEta",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					}
+				],
+				"name": "proposalProposer",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					}
+				],
+				"name": "proposalSnapshot",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "proposalThreshold",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					}
+				],
+				"name": "proposalVotes",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "againstVotes",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "forVotes",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "abstainVotes",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "targets",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "values",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "bytes[]",
+						"name": "calldatas",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "string",
+						"name": "description",
+						"type": "string"
+					}
+				],
+				"name": "propose",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "targets",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "values",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "bytes[]",
+						"name": "calldatas",
+						"type": "bytes[]"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "descriptionHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "queue",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "blockNumber",
+						"type": "uint256"
+					}
+				],
+				"name": "quorum",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "quorumDenominator",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "timepoint",
+						"type": "uint256"
+					}
+				],
+				"name": "quorumNumerator",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "quorumNumerator",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "target",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					}
+				],
+				"name": "relay",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "newProposalThreshold",
+						"type": "uint256"
+					}
+				],
+				"name": "setProposalThreshold",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "newVotingDelay",
+						"type": "uint256"
+					}
+				],
+				"name": "setVotingDelay",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "newVotingPeriod",
+						"type": "uint256"
+					}
+				],
+				"name": "setVotingPeriod",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "proposalId",
+						"type": "uint256"
+					}
+				],
+				"name": "state",
+				"outputs": [
+					{
+						"internalType": "enum IGovernorUpgradeable.ProposalState",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes4",
+						"name": "interfaceId",
+						"type": "bytes4"
+					}
+				],
+				"name": "supportsInterface",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "timelock",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "token",
+				"outputs": [
+					{
+						"internalType": "contract IERC5805Upgradeable",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "newQuorumNumerator",
+						"type": "uint256"
+					}
+				],
+				"name": "updateQuorumNumerator",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "contract TimelockControllerUpgradeable",
+						"name": "newTimelock",
+						"type": "address"
+					}
+				],
+				"name": "updateTimelock",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "version",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "votingDelay",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "votingPeriod",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
+		"devdoc": {
+			"errors": {
+				"Empty()": [
+					{
+						"details": "An operation (e.g. {front}) couldn't be completed due to the queue being empty."
+					}
+				]
+			},
+			"events": {
+				"EIP712DomainChanged()": {
+					"details": "MAY be emitted to signal that the domain could have changed."
+				},
+				"Initialized(uint8)": {
+					"details": "Triggered when the contract has been initialized or reinitialized."
+				},
+				"ProposalCanceled(uint256)": {
+					"details": "Emitted when a proposal is canceled."
+				},
+				"ProposalCreated(uint256,address,address[],uint256[],string[],bytes[],uint256,uint256,string)": {
+					"details": "Emitted when a proposal is created."
+				},
+				"ProposalExecuted(uint256)": {
+					"details": "Emitted when a proposal is executed."
+				},
+				"TimelockChange(address,address)": {
+					"details": "Emitted when the timelock controller used for proposal execution is modified."
+				},
+				"VoteCast(address,uint256,uint8,uint256,string)": {
+					"details": "Emitted when a vote is cast without params. Note: `support` values should be seen as buckets. Their interpretation depends on the voting module used."
+				},
+				"VoteCastWithParams(address,uint256,uint8,uint256,string,bytes)": {
+					"details": "Emitted when a vote is cast with params. Note: `support` values should be seen as buckets. Their interpretation depends on the voting module used. `params` are additional encoded parameters. Their interpepretation also depends on the voting module used."
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"CLOCK_MODE()": {
+					"details": "Machine-readable description of the clock as specified in EIP-6372."
+				},
+				"COUNTING_MODE()": {
+					"details": "See {IGovernor-COUNTING_MODE}."
+				},
+				"cancel(address[],uint256[],bytes[],bytes32)": {
+					"details": "See {IGovernor-cancel}."
+				},
+				"castVote(uint256,uint8)": {
+					"details": "See {IGovernor-castVote}."
+				},
+				"castVoteBySig(uint256,uint8,uint8,bytes32,bytes32)": {
+					"details": "See {IGovernor-castVoteBySig}."
+				},
+				"castVoteWithReason(uint256,uint8,string)": {
+					"details": "See {IGovernor-castVoteWithReason}."
+				},
+				"castVoteWithReasonAndParams(uint256,uint8,string,bytes)": {
+					"details": "See {IGovernor-castVoteWithReasonAndParams}."
+				},
+				"castVoteWithReasonAndParamsBySig(uint256,uint8,string,bytes,uint8,bytes32,bytes32)": {
+					"details": "See {IGovernor-castVoteWithReasonAndParamsBySig}."
+				},
+				"clock()": {
+					"details": "Clock (as specified in EIP-6372) is set to match the token's clock. Fallback to block numbers if the token does not implement EIP-6372."
+				},
+				"constructor": {
+					"custom:oz-upgrades-unsafe-allow": "constructor"
+				},
+				"eip712Domain()": {
+					"details": "See {EIP-5267}. _Available since v4.9._"
+				},
+				"execute(address[],uint256[],bytes[],bytes32)": {
+					"details": "See {IGovernor-execute}."
+				},
+				"getVotes(address,uint256)": {
+					"details": "See {IGovernor-getVotes}."
+				},
+				"getVotesWithParams(address,uint256,bytes)": {
+					"details": "See {IGovernor-getVotesWithParams}."
+				},
+				"hasVoted(uint256,address)": {
+					"details": "See {IGovernor-hasVoted}."
+				},
+				"hashProposal(address[],uint256[],bytes[],bytes32)": {
+					"details": "See {IGovernor-hashProposal}. The proposal id is produced by hashing the ABI encoded `targets` array, the `values` array, the `calldatas` array and the descriptionHash (bytes32 which itself is the keccak256 hash of the description string). This proposal id can be produced from the proposal data which is part of the {ProposalCreated} event. It can even be computed in advance, before the proposal is submitted. Note that the chainId and the governor address are not part of the proposal id computation. Consequently, the same proposal (with same operation and same description) will have the same id if submitted on multiple governors across multiple networks. This also means that in order to execute the same operation twice (on the same governor) the proposer will have to change the description in order to avoid proposal id conflicts."
+				},
+				"name()": {
+					"details": "See {IGovernor-name}."
+				},
+				"onERC1155BatchReceived(address,address,uint256[],uint256[],bytes)": {
+					"details": "See {IERC1155Receiver-onERC1155BatchReceived}."
+				},
+				"onERC1155Received(address,address,uint256,uint256,bytes)": {
+					"details": "See {IERC1155Receiver-onERC1155Received}."
+				},
+				"onERC721Received(address,address,uint256,bytes)": {
+					"details": "See {IERC721Receiver-onERC721Received}."
+				},
+				"proposalDeadline(uint256)": {
+					"details": "See {IGovernor-proposalDeadline}."
+				},
+				"proposalEta(uint256)": {
+					"details": "Public accessor to check the eta of a queued proposal"
+				},
+				"proposalProposer(uint256)": {
+					"details": "Returns the account that created a given proposal."
+				},
+				"proposalSnapshot(uint256)": {
+					"details": "See {IGovernor-proposalSnapshot}."
+				},
+				"proposalVotes(uint256)": {
+					"details": "Accessor to the internal vote counts."
+				},
+				"queue(address[],uint256[],bytes[],bytes32)": {
+					"details": "Function to queue a proposal to the timelock."
+				},
+				"quorumDenominator()": {
+					"details": "Returns the quorum denominator. Defaults to 100, but may be overridden."
+				},
+				"quorumNumerator()": {
+					"details": "Returns the current quorum numerator. See {quorumDenominator}."
+				},
+				"quorumNumerator(uint256)": {
+					"details": "Returns the quorum numerator at a specific timepoint. See {quorumDenominator}."
+				},
+				"relay(address,uint256,bytes)": {
+					"details": "Relays a transaction or function call to an arbitrary target. In cases where the governance executor is some contract other than the governor itself, like when using a timelock, this function can be invoked in a governance proposal to recover tokens or Ether that was sent to the governor contract by mistake. Note that if the executor is simply the governor itself, use of `relay` is redundant."
+				},
+				"setProposalThreshold(uint256)": {
+					"details": "Update the proposal threshold. This operation can only be performed through a governance proposal. Emits a {ProposalThresholdSet} event."
+				},
+				"setVotingDelay(uint256)": {
+					"details": "Update the voting delay. This operation can only be performed through a governance proposal. Emits a {VotingDelaySet} event."
+				},
+				"setVotingPeriod(uint256)": {
+					"details": "Update the voting period. This operation can only be performed through a governance proposal. Emits a {VotingPeriodSet} event."
+				},
+				"timelock()": {
+					"details": "Public accessor to check the address of the timelock"
+				},
+				"updateQuorumNumerator(uint256)": {
+					"details": "Changes the quorum numerator. Emits a {QuorumNumeratorUpdated} event. Requirements: - Must be called through a governance proposal. - New numerator must be smaller or equal to the denominator."
+				},
+				"updateTimelock(address)": {
+					"details": "Public endpoint to update the underlying timelock instance. Restricted to the timelock itself, so updates must be proposed, scheduled, and executed through governance proposals. CAUTION: It is not recommended to change the timelock while there are other queued governance proposals."
+				},
+				"version()": {
+					"details": "See {IGovernor-version}."
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"STFIL//contracts/STFILProtocolGovernor.sol": "STFILProtocolGovernor"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol": {
+			"keccak256": "0x8a357b2a0567107af1c2503ec069db0bf988e8e0e9c57dbab67083026a0f5991",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8940ef8e5668d81b9c84fee101453c99e8ef8669979f3772dcab5d672511d923",
+				"dweb:/ipfs/QmWSFmC9p6242dSYwjtbGbCJkHkp6cyCpWHVtp5CsGxXfj"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol": {
+			"keccak256": "0xb741907b06ca510db9b9a37dc3c583a55ab7dcb1924ea8346ef58c7a1d7090b6",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://57d1a8174a1e7e19fec5823b208bcda879187dea088e0a53001f0c8f0e68c76a",
+				"dweb:/ipfs/QmfGygdXhF3Bcu1LPiFDpkU7TreFzUSmVftd5VbPMaFgri"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/GovernorUpgradeable.sol": {
+			"keccak256": "0x90f63f1ce0961185213a2b6c1a0876a09bacf6f4495cff84a265f7d17c7fbb27",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://23a073f1dafa6c741cd21c28a1276af677084e53cdb0b9cc790c1cee4b8554c0",
+				"dweb:/ipfs/QmPVpa2aZcTBG9ChGiQTAJaQidYugXuGy99auBMFUWXYJi"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/IGovernorUpgradeable.sol": {
+			"keccak256": "0xe214f0fccc0eda450a18e225ece46e3fdd0e354ccc61baf74278b0cfd5d5df42",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://4f2fcaf57532b9739d3999908813a2b456019608f2833d0bf705c2b587f9143e",
+				"dweb:/ipfs/QmTiTbJTEHrS7grRE1actKrzzzbqhQfzGMnbq1ctfzKVHv"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/TimelockControllerUpgradeable.sol": {
+			"keccak256": "0x0fee8cb2ff4c68c98bc3610a339a587219624a87b295182bdbfbe055f4fc6cb8",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://bf7a76a5b3c3d78c937b404b9cff886f4f6fd72e31c1cb2c9da7f1ce708fd8c3",
+				"dweb:/ipfs/QmPKGCWTyKiH7JbArBYUYm4mbTDbNhYtd59sxQ13s1f1wM"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/extensions/GovernorCountingSimpleUpgradeable.sol": {
+			"keccak256": "0x2760dc880caaccbe899b41ee1b8c93eef89769dd8b4a6ad5e569b6dd8cd465d2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://bd1cb387f2987c5cddab3d563d766faaf72b85ebe5730ba6c07520cd60fe7d63",
+				"dweb:/ipfs/QmcFxTKWqvKddThf1T7Bpg4escGFqnZcLGft41Y5XeJkm6"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/extensions/GovernorSettingsUpgradeable.sol": {
+			"keccak256": "0x7c7d20b872f316613fab6605e29da49fee327f2c2ca77f629bcb6ed1b362d3ea",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f51e4b5693548c38320283d2c16bf53706db19be4b561c2ee408619ac29359e7",
+				"dweb:/ipfs/QmQGLueo5VkW36TQvKLrq9wExkaLfC2wSgE8REZWwAebgy"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/extensions/GovernorTimelockControlUpgradeable.sol": {
+			"keccak256": "0x8b75d53e9675d3db0a3d2d520648da73e8d7ad97fe6652c15ac4074691fdc782",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d78130662dac3742cc3db09ea93c2618fb7430a0a557e085f2f22583742efe38",
+				"dweb:/ipfs/QmNWZqZ5rTXHk9gXykzo3dpKiqQ83mf26mN4JRxoDM4BFV"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol": {
+			"keccak256": "0xd21591396a9cebaeca57272be7654f12240e0cfff55774f97b7b3d7ac22d9dc7",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://3e007eaaf3d18e7afe5369548f6a8682745619b4c6599907477009616d0f807d",
+				"dweb:/ipfs/QmXvpr7V4fGEeTQ2xuorCB7XbbSZZRUfKomBGtKbHNHXwv"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesUpgradeable.sol": {
+			"keccak256": "0x55de59729cc330cc5fd9cb1d7dbbb2187a10fb3d53d1dd03a0b47434b3b459a6",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://00aaebc0f365f000381081d1e8d2efe34ddfca765cc6da263130b6c59241f310",
+				"dweb:/ipfs/QmRe6qPHsmFk5uLa5oSznmuTwXK7D5eLWkmDUXqkYDbFu4"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/extensions/IGovernorTimelockUpgradeable.sol": {
+			"keccak256": "0x5875e5c44c999175206c3edd6c677f886c138293f52b6eebbf094ac98e9b49f5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d327b73827e4273e342928b47e8f049bd6101d1197e400ea04a5a4a77657f4eb",
+				"dweb:/ipfs/QmetCBAUkHLAZb8jcULTRhmEeYx12LdNW9s5XGZjBs1BfN"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/governance/utils/IVotesUpgradeable.sol": {
+			"keccak256": "0xae4512750c8ac2ff1e8408f64a34e4735458e5ebac40890e3b2f418078073219",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://be0b9ed9b6567dfc0bcdbc7c0e7c7bfcf852ba338dd94dc81e0a3dfa9c0a1e37",
+				"dweb:/ipfs/QmaLgb23xDbbz1hX1en3p7umwvVGRCKA6vbMfdJQFVKH3c"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/interfaces/IERC165Upgradeable.sol": {
+			"keccak256": "0xd5da6c928c80be14c22be18910f381c0fe6b3cc3d91b99be2e55cc28b34798ef",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://18f8335b2dc686f449fa1d34d43bc3fd320eb16bc23c7be4ccdf25b0f394e9a4",
+				"dweb:/ipfs/QmefXK5gutiV4WhGtfCmJbbfDNHn95PTUqnLhug1SGnVYT"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/interfaces/IERC5267Upgradeable.sol": {
+			"keccak256": "0x7346650c31e242e37987e9b551b5e201140e34c888e41181ba32b6280b361117",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://9462b463a2b0e337a110bce3bcd3bd543165c76ec85fef77b20b083018a92686",
+				"dweb:/ipfs/QmVRHpDfNuZJdLEFYLjqsYW4VC3aMLusNDwPATwrgp2Dg4"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/interfaces/IERC5805Upgradeable.sol": {
+			"keccak256": "0x54e58667aaa8570079a8cecd160c3127bba00cdbabddbae4fce26576de4b4383",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d86bd6d8a3af57cede9810d28a1996abd31d50901cc3d5916c50fcd7a0e47171",
+				"dweb:/ipfs/QmaQdQsEBDpzV5ZU4qK5RQ2sVjfKNSbctVrpcEfW9MpzvQ"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/interfaces/IERC6372Upgradeable.sol": {
+			"keccak256": "0xc5b09aa3778b520949edebc7e9fa7f814c18424b1432c8854874f266f997cef8",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://437502800d7d4a4f4c848fadc09d56fd5698a5ab95d3b895f07a7e0fe2abdad0",
+				"dweb:/ipfs/QmU8NfDPXiQuPHu7FiKzQrGnb8yUpw4Q22pZGShkoLPMeA"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol": {
+			"keccak256": "0x4809f790e405dada0cb56d2e7ba4c049b4d84113279adf4f0f9b29a97bbdfb80",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://183d420d59482e5945bf44b4326ca81a792214e9018bb72c6d6c78660744a3a0",
+				"dweb:/ipfs/Qmf3kjK93eELv9P46te7vsw9CtSznfpjrU5zxbFKadaNcz"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/token/ERC1155/IERC1155ReceiverUpgradeable.sol": {
+			"keccak256": "0x98e5679b058f9812a08fcab3a024043783c7f1eb5ea575139f2bc4a30513ff79",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8f95bbf4075f2ef55227dbbdec728785967747cf6ea7d04aa04885f41f57aa22",
+				"dweb:/ipfs/QmZvW46zaraEtigGyYJ4jbnfTtACQfQ7okajg5FUFoKKhA"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/token/ERC721/IERC721ReceiverUpgradeable.sol": {
+			"keccak256": "0x2b6b91e0049120553179ab1de10c13c358edbe86e88e27a6ac3b26e1cf588dff",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://17fea03d293e15a0703055a6c520d520c411f71027286e45a1cf19c99a27281d",
+				"dweb:/ipfs/QmcmhADhbmnLZa5ghhCyzmyyDJyEMFq8GyW2icGzzfgGEY"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol": {
+			"keccak256": "0xe234e18d2821adc4f961f95b2e08c7f6d66e25ba705d110ec2bca039ee3f0b74",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5c468728fb7e46e543aacf2d6c026155bf9dd6e979775c55773c769238dc2fd2",
+				"dweb:/ipfs/QmddhGukfY8hePLcQq85yvZ16GJ1vQwBjNGQU4kr925MyF"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/CheckpointsUpgradeable.sol": {
+			"keccak256": "0x65a2e78d58906e882757974afd872a4e2c36bff9ae2dde332eb62e4d635719ea",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6ffdf74fc45e224eb2557b7f05bde5751478676087d571753bbd28630d0d8e7b",
+				"dweb:/ipfs/QmY5BH5n8PvKUbtXDaHoF7hyfzweRN13Jgjru8ApT4NtSU"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol": {
+			"keccak256": "0x96700457faff4f752d8ba3aec0a2e4db6910696fb90e07e8d9a852221588ef09",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c3ee604667296f0b343e09233004a8dd11f805123179fca4568d54e98294c516",
+				"dweb:/ipfs/Qmb98dAptsec9SBQx6Kry7ieZjFqgfjww1V5CEKmM7Wn1z"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol": {
+			"keccak256": "0x1e94c54629290bf535b9639690b6bba28e299efd356f425cf387151875b5e9cc",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b0c2ab33ae9a2f62d84275b431505e08e3f6e5721fd447d0714f602359b3be8e",
+				"dweb:/ipfs/Qmazq5MnV5EBS8h2awZfBagkPk6aN27GD52Xq9DVujmu3N"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/cryptography/ECDSAUpgradeable.sol": {
+			"keccak256": "0x4026d9ee0c1283a7e3ab86ea7315d1f8629fedb5fbd8fb0dee42c28cbdd1b5f4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://4c2f37d0d259cd82863d19d6a8e3abda4eddbc92cd535b9534cc0f7b69b84719",
+				"dweb:/ipfs/QmcXMK65FV5PvRdR4j7juZnckCNojJRHfdksApetdqpd22"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol": {
+			"keccak256": "0xf779342e274eecf60e5cee85e384ecee87dbff33e3de703c5d09ba3593835dde",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://13965d35aff8cbc5c515c8dbac62564ac3593e9ab130f2d96e2c7dcd0c4639e7",
+				"dweb:/ipfs/QmQc29SKHfrZkMCFpPWJVcZ1dKikhQomBmxYLsijgZ6gkE"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol": {
+			"keccak256": "0xaa2f3c9a04dc266b72ba7874cb40736f8eb48df4850fff8f078e4f601ca71f82",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://246ab2234f786735c906866daa3af17c047c5ec176386567e7de319131d01aaf",
+				"dweb:/ipfs/QmU3kdZUHE3TsDTcw1eQcn18ikctRob3js382ay1UQuZke"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/introspection/IERC165Upgradeable.sol": {
+			"keccak256": "0x80811bd7810529b698ebac317f818e1a20432123d480dfe6cf1f17dc434a5ecf",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f2f5874da62d78ccea288febc40d6ac39985e9afd1e06fe1dfb48c6883fe5c0f",
+				"dweb:/ipfs/QmVMWzNxAdQMzKNaYkgq97vjx4yoiFCsLCuiHrraVSRZJj"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol": {
+			"keccak256": "0x9ec292411f5b9b564edcefa7cde1407ed2adf3d8e93e589843b3b4327e94f5fe",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://08395565587ceed5ad6166dfa95fb36711810900cf5e54a0143fc34e0591af3f",
+				"dweb:/ipfs/QmbmGjJRgEM1futoxqeToNfdJwHZyv8zXQjq7uPc2kV7X4"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/math/SafeCastUpgradeable.sol": {
+			"keccak256": "0x21de2363cc8d551294f7b14314455c5a934f76403a193e65847b924570682a85",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8b99b6419da5495f88e423d7f0333c84a7a4a576aafd71259b91b97a1b8be8c8",
+				"dweb:/ipfs/QmPz1hVKyrfZAkmDRyeLPfa77h61MJNYFjNsJAgQkTst6V"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/math/SignedMathUpgradeable.sol": {
+			"keccak256": "0x3a72f7fab7dea958dae030ce250fd3f2de296ce1685a55febe6822be7344d01c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b49c36e8268f4dfae6685276b33c90dac4024b864973656af7930fd96aff3dc0",
+				"dweb:/ipfs/Qmf8hb22kra8TBHp96FdAKMRscQ28F53WWbn1nPeFJ7sdL"
+			]
+		},
+		"STFIL//contracts/@openzeppelin/contracts-upgradeable/utils/structs/DoubleEndedQueueUpgradeable.sol": {
+			"keccak256": "0xf07600e2c8eb1752bcd00a21cd032961b4f8a4df7c12e02f21af721d78374a69",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f2f36309c31062da9ad6e4e7a58d09e94ae2730a2a7c81094ee83f51befff2c3",
+				"dweb:/ipfs/QmWJSTHro8S3YeTVVP3FsEuBLxmtJ1BNZdZ9Pi7y48MYRv"
+			]
+		},
+		"STFIL//contracts/STFILProtocolGovernor.sol": {
+			"keccak256": "0x62a03e2a99a7271bb5304db44689edf2356af54f257a4dadf8dbce1fd360367e",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://47ca478b7a384a48ecda68607408db6f242ec64fbe55417c2dbad793221017a0",
+				"dweb:/ipfs/QmYaeCpe7gQoPrLvPXDikMF4S9rLAtcMWmbwuJjvGxNJxe"
+			]
+		}
+	},
+	"version": 1
+}

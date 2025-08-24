@@ -1,0 +1,120 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "renounceOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Contract module which provides a basic access control mechanism, where there is an account (an owner) that can be granted exclusive access to specific functions. By default, the owner account will be the one that deploys the contract. This can later be changed with {transferOwnership}. This module is used through inheritance. It will make available the modifier `onlyOwner`, which can be applied to your functions to restrict their use to the owner.",
+			"kind": "dev",
+			"methods": {
+				"constructor": {
+					"details": "Initializes the contract setting the deployer as the initial owner."
+				},
+				"owner()": {
+					"details": "Returns the address of the current owner."
+				},
+				"renounceOwnership()": {
+					"details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions anymore. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is only available to the owner."
+				},
+				"transferOwnership(address)": {
+					"details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"AntiBot-ERC20/@openzeppelin/contracts/access/Ownable.sol": "Ownable"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"AntiBot-ERC20/@openzeppelin/contracts/access/Ownable.sol": {
+			"keccak256": "0xd78432f8db11ce27197e2d69416f7c4247b94c8c6de4c10af7a9ec65a489f2a0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b08ab51535c01bfb859fdc756d500660dc4fefe617c5aa734c39448a926ced15",
+				"dweb:/ipfs/QmcNcHrfbDTQH8aeADqNrq4uoNtstC3FW6SPyyBADodkTa"
+			]
+		},
+		"AntiBot-ERC20/@openzeppelin/contracts/utils/Context.sol": {
+			"keccak256": "0x82ba70c4b1606ca2978f025564b4a25630e0e7d5605352655a459b26f3eca40c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f2d0c2a74bf67bcbfa5f573c039feae7d3474f13c3d360fdd49be485ddd95d71",
+				"dweb:/ipfs/QmcfSCHC6Div5Vwkn9ZCXd9zyeftGqeYf1ypnK66s1ooKA"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,879 @@
+{
+	"compiler": {
+		"version": "0.6.12+commit.27d51765"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_vault",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_usdg",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_glp",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_shortsTracker",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_cooldownDuration",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "aumInUsdg",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "glpSupply",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "usdgAmount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "mintAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "AddLiquidity",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "glpAmount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "aumInUsdg",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "glpSupply",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "usdgAmount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountOut",
+						"type": "uint256"
+					}
+				],
+				"name": "RemoveLiquidity",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "BASIS_POINTS_DIVISOR",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "GLP_PRECISION",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MAX_COOLDOWN_DURATION",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "PRICE_PRECISION",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "USDG_DECIMALS",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_amount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_minUsdg",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_minGlp",
+						"type": "uint256"
+					}
+				],
+				"name": "addLiquidity",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_fundingAccount",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_account",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_amount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_minUsdg",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_minGlp",
+						"type": "uint256"
+					}
+				],
+				"name": "addLiquidityForAccount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "aumAddition",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "aumDeduction",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "cooldownDuration",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bool",
+						"name": "maximise",
+						"type": "bool"
+					}
+				],
+				"name": "getAum",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bool",
+						"name": "maximise",
+						"type": "bool"
+					}
+				],
+				"name": "getAumInUsdg",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getAums",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					}
+				],
+				"name": "getGlobalShortAveragePrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_price",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_size",
+						"type": "uint256"
+					}
+				],
+				"name": "getGlobalShortDelta",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bool",
+						"name": "_maximise",
+						"type": "bool"
+					}
+				],
+				"name": "getPrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "glp",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "gov",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "inPrivateMode",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "isHandler",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "lastAddedAt",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_tokenOut",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_glpAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_minOut",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "_receiver",
+						"type": "address"
+					}
+				],
+				"name": "removeLiquidity",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_account",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_tokenOut",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_glpAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_minOut",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "_receiver",
+						"type": "address"
+					}
+				],
+				"name": "removeLiquidityForAccount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_aumAddition",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_aumDeduction",
+						"type": "uint256"
+					}
+				],
+				"name": "setAumAdjustment",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_cooldownDuration",
+						"type": "uint256"
+					}
+				],
+				"name": "setCooldownDuration",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_gov",
+						"type": "address"
+					}
+				],
+				"name": "setGov",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_handler",
+						"type": "address"
+					},
+					{
+						"internalType": "bool",
+						"name": "_isActive",
+						"type": "bool"
+					}
+				],
+				"name": "setHandler",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bool",
+						"name": "_inPrivateMode",
+						"type": "bool"
+					}
+				],
+				"name": "setInPrivateMode",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "contract IShortsTracker",
+						"name": "_shortsTracker",
+						"type": "address"
+					}
+				],
+				"name": "setShortsTracker",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_shortsTrackerAveragePriceWeight",
+						"type": "uint256"
+					}
+				],
+				"name": "setShortsTrackerAveragePriceWeight",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "shortsTracker",
+				"outputs": [
+					{
+						"internalType": "contract IShortsTracker",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "shortsTrackerAveragePriceWeight",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "usdg",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "vault",
+				"outputs": [
+					{
+						"internalType": "contract IVault",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"GMX.io(copy)//core/GlpManager.sol": "GlpManager"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"GMX.io(copy)//core/GlpManager.sol": {
+			"keccak256": "0xeada1814438436a724c8240807363b9d6344da36b727ea791a22e96371b803e3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c396b2e4ab974c9dc6f0c45f649bf144a4c17d96c146703818e69db8853e38fd",
+				"dweb:/ipfs/QmTjpodotaQ23Z6kJC3EAK4Bnn1Jo5yEVvP6a4EkW6rqpk"
+			]
+		},
+		"GMX.io(copy)//core/interfaces/IGlpManager.sol": {
+			"keccak256": "0x8360cf2db98c45e9b182427d4d401850097b2f49c6137c02067fac961b76824c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://302262dbad5977ba26018c6b67b11542e8d015f3ca176bbdfced889693961d8a",
+				"dweb:/ipfs/QmUkV11zFtW9647eg3CrGNGqmosSD4VhfhjTBbthcFhywb"
+			]
+		},
+		"GMX.io(copy)//core/interfaces/IShortsTracker.sol": {
+			"keccak256": "0x28c93f419322cc759949d82d58fb9b8ffcbff54026770c0c4626cbda509f590b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d3c7202e24780162f614032ce7ac045bb254f467eef24650e525f4b82eabf65b",
+				"dweb:/ipfs/QmPVUyD5PofaQQvd9A3bRiBR9JHZkg8ouiPipMD12wcsoA"
+			]
+		},
+		"GMX.io(copy)//core/interfaces/IVault.sol": {
+			"keccak256": "0xb085a652f67bfd4a1660444063539bbfcf4f77999d20d69fd0802fa5e1d7192c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2d856b794f3cea67c36026ce0efc316b15e9210379478d477c9f6fc1c909a35d",
+				"dweb:/ipfs/QmUnnxmX9Swi6FFzUyDpv9zcAH2AHmjsgYE1X5wvuyNASo"
+			]
+		},
+		"GMX.io(copy)//core/interfaces/IVaultUtils.sol": {
+			"keccak256": "0xbecb3129a339d455ea36214570b5a492f2b7f8045a9d4d85e404062b5256a820",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://deec8ca7c895253a9cd6460cc3771b886171131d828fbe4ab7040044490834f8",
+				"dweb:/ipfs/QmNvGUujVNYUnKuwXTveHEpFKfkyVbZQnqfrqswDGDzBwM"
+			]
+		},
+		"GMX.io(copy)/access/Governable.sol": {
+			"keccak256": "0x99e34244a71ed64109dbb334b333d58d6fc4acd345cd8bbfc870968acc6ebb94",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2189486984f17d631e194df32629b5b6fff455b7c61178c8ba6d4237cfa58965",
+				"dweb:/ipfs/QmbCqqa6CUVUwKuBZUDdBzqwX3T8omveRpfm3zqr6Rba51"
+			]
+		},
+		"GMX.io(copy)/libraries/math/SafeMath.sol": {
+			"keccak256": "0x8524857e8e7851ae024bfcadcb7bde20aa9217b0a3a97cdabfbabe722cc04231",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6caa5156695e70f5f4d86a857d80759f36c1f6e0c6e89e5533dcd008bdc3d2fb",
+				"dweb:/ipfs/QmRhdwh3fG5mnZuT5RuE2agcKpbiWrJASvSo8HXFYq2Hko"
+			]
+		},
+		"GMX.io(copy)/libraries/token/IERC20.sol": {
+			"keccak256": "0x9434c2807a229e1811db9991b23661607f6b75fd2ef2b653e931ec5e7b40c328",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7902d0ef58962d6df0256ee3e0cb132ae22a3d85072f3204b856accd33df1a25",
+				"dweb:/ipfs/QmRiaxQ2giDLuiB2HRvBfmaqd8ZPF68eaQXKn6jWPYDZKd"
+			]
+		},
+		"GMX.io(copy)/libraries/token/SafeERC20.sol": {
+			"keccak256": "0xa7e1c6b7037972bc9ce3d44d338b2c82435dd650cbe1929516c3f6a140fe8c7b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://a3909d053fb1b46c3bc266a146b087b92b2a4d998e1a5efeac15a6123bf6d665",
+				"dweb:/ipfs/QmPwSWp8iXfAvoUfq1jNN61inoRgMxCUBVF9qRaFvGqhow"
+			]
+		},
+		"GMX.io(copy)/libraries/utils/Address.sol": {
+			"keccak256": "0xea35eb2b63dc2f8db7ba90226387277283f6bdc367acb8cfb755ed696097de80",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://557c702696648c68a97a8a861318fe181bb107a0674d807cdd7bf227ebba8d5a",
+				"dweb:/ipfs/QmSkfGuLDdJP2Qp64jrbcNyo9EBZBaPh6LVUGJ7No7yx3B"
+			]
+		},
+		"GMX.io(copy)/libraries/utils/ReentrancyGuard.sol": {
+			"keccak256": "0x96a6bf3bc8edaff8e3cf659011fa76f2d6f2bc860c6b1ce0297ebd29a0ce9748",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://62cf86b849bfec531725b4bc26963e25d6e7ea28cb9ec92ca541057c60043245",
+				"dweb:/ipfs/QmZeNPQshPjYRnD2Hj6wmfJCicJCFeGjpkCKUMPkcaq5Fv"
+			]
+		},
+		"GMX.io(copy)/tokens/interfaces/IMintable.sol": {
+			"keccak256": "0xdf07a8d0a7be7d481492b589797351dbdf3b7dfe50871d6e8f42009745fb08bf",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6f684e86443763311f6e5de28d293963d7e8b40adf5b01b822f047d5b5b623a9",
+				"dweb:/ipfs/QmNhC1Vd92Zw6zRSim8wsAC37mSTz3TuMwmYX1FHgwQFhi"
+			]
+		},
+		"GMX.io(copy)/tokens/interfaces/IUSDG.sol": {
+			"keccak256": "0x065705f9a195e94b8f8392782041ff01b8c63ab1334a1da717894cc9abf918f4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://08f191ea629771b923ef44a9870ac695f521e550e6c65b3b412dd97fb7d106d0",
+				"dweb:/ipfs/QmaKh3trE9DXcqvvkqjpd9Za87XprzTiykKHRcqmu2YHkT"
+			]
+		}
+	},
+	"version": 1
+}
