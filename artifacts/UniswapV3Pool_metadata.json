@@ -1,0 +1,1551 @@
+{
+	"compiler": {
+		"version": "0.7.6+commit.7338295f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "int24",
+						"name": "tickLower",
+						"type": "int24"
+					},
+					{
+						"indexed": true,
+						"internalType": "int24",
+						"name": "tickUpper",
+						"type": "int24"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint128",
+						"name": "amount",
+						"type": "uint128"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount0",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount1",
+						"type": "uint256"
+					}
+				],
+				"name": "Burn",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "int24",
+						"name": "tickLower",
+						"type": "int24"
+					},
+					{
+						"indexed": true,
+						"internalType": "int24",
+						"name": "tickUpper",
+						"type": "int24"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint128",
+						"name": "amount0",
+						"type": "uint128"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint128",
+						"name": "amount1",
+						"type": "uint128"
+					}
+				],
+				"name": "Collect",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint128",
+						"name": "amount0",
+						"type": "uint128"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint128",
+						"name": "amount1",
+						"type": "uint128"
+					}
+				],
+				"name": "CollectProtocol",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount0",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount1",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "paid0",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "paid1",
+						"type": "uint256"
+					}
+				],
+				"name": "Flash",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint16",
+						"name": "observationCardinalityNextOld",
+						"type": "uint16"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint16",
+						"name": "observationCardinalityNextNew",
+						"type": "uint16"
+					}
+				],
+				"name": "IncreaseObservationCardinalityNext",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint160",
+						"name": "sqrtPriceX96",
+						"type": "uint160"
+					},
+					{
+						"indexed": false,
+						"internalType": "int24",
+						"name": "tick",
+						"type": "int24"
+					}
+				],
+				"name": "Initialize",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "int24",
+						"name": "tickLower",
+						"type": "int24"
+					},
+					{
+						"indexed": true,
+						"internalType": "int24",
+						"name": "tickUpper",
+						"type": "int24"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint128",
+						"name": "amount",
+						"type": "uint128"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount0",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount1",
+						"type": "uint256"
+					}
+				],
+				"name": "Mint",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "feeProtocol0Old",
+						"type": "uint8"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "feeProtocol1Old",
+						"type": "uint8"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "feeProtocol0New",
+						"type": "uint8"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "feeProtocol1New",
+						"type": "uint8"
+					}
+				],
+				"name": "SetFeeProtocol",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "int256",
+						"name": "amount0",
+						"type": "int256"
+					},
+					{
+						"indexed": false,
+						"internalType": "int256",
+						"name": "amount1",
+						"type": "int256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint160",
+						"name": "sqrtPriceX96",
+						"type": "uint160"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint128",
+						"name": "liquidity",
+						"type": "uint128"
+					},
+					{
+						"indexed": false,
+						"internalType": "int24",
+						"name": "tick",
+						"type": "int24"
+					}
+				],
+				"name": "Swap",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "int24",
+						"name": "tickLower",
+						"type": "int24"
+					},
+					{
+						"internalType": "int24",
+						"name": "tickUpper",
+						"type": "int24"
+					},
+					{
+						"internalType": "uint128",
+						"name": "amount",
+						"type": "uint128"
+					}
+				],
+				"name": "burn",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount0",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount1",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "int24",
+						"name": "tickLower",
+						"type": "int24"
+					},
+					{
+						"internalType": "int24",
+						"name": "tickUpper",
+						"type": "int24"
+					},
+					{
+						"internalType": "uint128",
+						"name": "amount0Requested",
+						"type": "uint128"
+					},
+					{
+						"internalType": "uint128",
+						"name": "amount1Requested",
+						"type": "uint128"
+					}
+				],
+				"name": "collect",
+				"outputs": [
+					{
+						"internalType": "uint128",
+						"name": "amount0",
+						"type": "uint128"
+					},
+					{
+						"internalType": "uint128",
+						"name": "amount1",
+						"type": "uint128"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "uint128",
+						"name": "amount0Requested",
+						"type": "uint128"
+					},
+					{
+						"internalType": "uint128",
+						"name": "amount1Requested",
+						"type": "uint128"
+					}
+				],
+				"name": "collectProtocol",
+				"outputs": [
+					{
+						"internalType": "uint128",
+						"name": "amount0",
+						"type": "uint128"
+					},
+					{
+						"internalType": "uint128",
+						"name": "amount1",
+						"type": "uint128"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "factory",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "fee",
+				"outputs": [
+					{
+						"internalType": "uint24",
+						"name": "",
+						"type": "uint24"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "feeGrowthGlobal0X128",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "feeGrowthGlobal1X128",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount0",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount1",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					}
+				],
+				"name": "flash",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint16",
+						"name": "observationCardinalityNext",
+						"type": "uint16"
+					}
+				],
+				"name": "increaseObservationCardinalityNext",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint160",
+						"name": "sqrtPriceX96",
+						"type": "uint160"
+					}
+				],
+				"name": "initialize",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "liquidity",
+				"outputs": [
+					{
+						"internalType": "uint128",
+						"name": "",
+						"type": "uint128"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "maxLiquidityPerTick",
+				"outputs": [
+					{
+						"internalType": "uint128",
+						"name": "",
+						"type": "uint128"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "int24",
+						"name": "tickLower",
+						"type": "int24"
+					},
+					{
+						"internalType": "int24",
+						"name": "tickUpper",
+						"type": "int24"
+					},
+					{
+						"internalType": "uint128",
+						"name": "amount",
+						"type": "uint128"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					}
+				],
+				"name": "mint",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount0",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount1",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "observations",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "blockTimestamp",
+						"type": "uint32"
+					},
+					{
+						"internalType": "int56",
+						"name": "tickCumulative",
+						"type": "int56"
+					},
+					{
+						"internalType": "uint160",
+						"name": "secondsPerLiquidityCumulativeX128",
+						"type": "uint160"
+					},
+					{
+						"internalType": "bool",
+						"name": "initialized",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint32[]",
+						"name": "secondsAgos",
+						"type": "uint32[]"
+					}
+				],
+				"name": "observe",
+				"outputs": [
+					{
+						"internalType": "int56[]",
+						"name": "tickCumulatives",
+						"type": "int56[]"
+					},
+					{
+						"internalType": "uint160[]",
+						"name": "secondsPerLiquidityCumulativeX128s",
+						"type": "uint160[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"name": "positions",
+				"outputs": [
+					{
+						"internalType": "uint128",
+						"name": "liquidity",
+						"type": "uint128"
+					},
+					{
+						"internalType": "uint256",
+						"name": "feeGrowthInside0LastX128",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "feeGrowthInside1LastX128",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint128",
+						"name": "tokensOwed0",
+						"type": "uint128"
+					},
+					{
+						"internalType": "uint128",
+						"name": "tokensOwed1",
+						"type": "uint128"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "protocolFees",
+				"outputs": [
+					{
+						"internalType": "uint128",
+						"name": "token0",
+						"type": "uint128"
+					},
+					{
+						"internalType": "uint128",
+						"name": "token1",
+						"type": "uint128"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint8",
+						"name": "feeProtocol0",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint8",
+						"name": "feeProtocol1",
+						"type": "uint8"
+					}
+				],
+				"name": "setFeeProtocol",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "slot0",
+				"outputs": [
+					{
+						"internalType": "uint160",
+						"name": "sqrtPriceX96",
+						"type": "uint160"
+					},
+					{
+						"internalType": "int24",
+						"name": "tick",
+						"type": "int24"
+					},
+					{
+						"internalType": "uint16",
+						"name": "observationIndex",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint16",
+						"name": "observationCardinality",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint16",
+						"name": "observationCardinalityNext",
+						"type": "uint16"
+					},
+					{
+						"internalType": "uint8",
+						"name": "feeProtocol",
+						"type": "uint8"
+					},
+					{
+						"internalType": "bool",
+						"name": "unlocked",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "int24",
+						"name": "tickLower",
+						"type": "int24"
+					},
+					{
+						"internalType": "int24",
+						"name": "tickUpper",
+						"type": "int24"
+					}
+				],
+				"name": "snapshotCumulativesInside",
+				"outputs": [
+					{
+						"internalType": "int56",
+						"name": "tickCumulativeInside",
+						"type": "int56"
+					},
+					{
+						"internalType": "uint160",
+						"name": "secondsPerLiquidityInsideX128",
+						"type": "uint160"
+					},
+					{
+						"internalType": "uint32",
+						"name": "secondsInside",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "bool",
+						"name": "zeroForOne",
+						"type": "bool"
+					},
+					{
+						"internalType": "int256",
+						"name": "amountSpecified",
+						"type": "int256"
+					},
+					{
+						"internalType": "uint160",
+						"name": "sqrtPriceLimitX96",
+						"type": "uint160"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					}
+				],
+				"name": "swap",
+				"outputs": [
+					{
+						"internalType": "int256",
+						"name": "amount0",
+						"type": "int256"
+					},
+					{
+						"internalType": "int256",
+						"name": "amount1",
+						"type": "int256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "int16",
+						"name": "",
+						"type": "int16"
+					}
+				],
+				"name": "tickBitmap",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "tickSpacing",
+				"outputs": [
+					{
+						"internalType": "int24",
+						"name": "",
+						"type": "int24"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "int24",
+						"name": "",
+						"type": "int24"
+					}
+				],
+				"name": "ticks",
+				"outputs": [
+					{
+						"internalType": "uint128",
+						"name": "liquidityGross",
+						"type": "uint128"
+					},
+					{
+						"internalType": "int128",
+						"name": "liquidityNet",
+						"type": "int128"
+					},
+					{
+						"internalType": "uint256",
+						"name": "feeGrowthOutside0X128",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "feeGrowthOutside1X128",
+						"type": "uint256"
+					},
+					{
+						"internalType": "int56",
+						"name": "tickCumulativeOutside",
+						"type": "int56"
+					},
+					{
+						"internalType": "uint160",
+						"name": "secondsPerLiquidityOutsideX128",
+						"type": "uint160"
+					},
+					{
+						"internalType": "uint32",
+						"name": "secondsOutside",
+						"type": "uint32"
+					},
+					{
+						"internalType": "bool",
+						"name": "initialized",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "token0",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "token1",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"burn(int24,int24,uint128)": {
+					"details": "noDelegateCall is applied indirectly via _modifyPosition",
+					"params": {
+						"amount": "How much liquidity to burn",
+						"tickLower": "The lower tick of the position for which to burn liquidity",
+						"tickUpper": "The upper tick of the position for which to burn liquidity"
+					},
+					"returns": {
+						"amount0": "The amount of token0 sent to the recipient",
+						"amount1": "The amount of token1 sent to the recipient"
+					}
+				},
+				"collect(address,int24,int24,uint128,uint128)": {
+					"details": "Does not recompute fees earned, which must be done either via mint or burn of any amount of liquidity. Collect must be called by the position owner. To withdraw only token0 or only token1, amount0Requested or amount1Requested may be set to zero. To withdraw all tokens owed, caller may pass any value greater than the actual tokens owed, e.g. type(uint128).max. Tokens owed may be from accumulated swap fees or burned liquidity.",
+					"params": {
+						"amount0Requested": "How much token0 should be withdrawn from the fees owed",
+						"amount1Requested": "How much token1 should be withdrawn from the fees owed",
+						"recipient": "The address which should receive the fees collected",
+						"tickLower": "The lower tick of the position for which to collect fees",
+						"tickUpper": "The upper tick of the position for which to collect fees"
+					},
+					"returns": {
+						"amount0": "The amount of fees collected in token0",
+						"amount1": "The amount of fees collected in token1"
+					}
+				},
+				"collectProtocol(address,uint128,uint128)": {
+					"params": {
+						"amount0Requested": "The maximum amount of token0 to send, can be 0 to collect fees in only token1",
+						"amount1Requested": "The maximum amount of token1 to send, can be 0 to collect fees in only token0",
+						"recipient": "The address to which collected protocol fees should be sent"
+					},
+					"returns": {
+						"amount0": "The protocol fee collected in token0",
+						"amount1": "The protocol fee collected in token1"
+					}
+				},
+				"flash(address,uint256,uint256,bytes)": {
+					"details": "The caller of this method receives a callback in the form of IUniswapV3FlashCallback#uniswapV3FlashCallbackCan be used to donate underlying tokens pro-rata to currently in-range liquidity providers by calling with 0 amount{0,1} and sending the donation amount(s) from the callback",
+					"params": {
+						"amount0": "The amount of token0 to send",
+						"amount1": "The amount of token1 to send",
+						"data": "Any data to be passed through to the callback",
+						"recipient": "The address which will receive the token0 and token1 amounts"
+					}
+				},
+				"increaseObservationCardinalityNext(uint16)": {
+					"details": "This method is no-op if the pool already has an observationCardinalityNext greater than or equal to the input observationCardinalityNext.",
+					"params": {
+						"observationCardinalityNext": "The desired minimum number of observations for the pool to store"
+					}
+				},
+				"initialize(uint160)": {
+					"details": "not locked because it initializes unlocked",
+					"params": {
+						"sqrtPriceX96": "the initial sqrt price of the pool as a Q64.96"
+					}
+				},
+				"mint(address,int24,int24,uint128,bytes)": {
+					"details": "noDelegateCall is applied indirectly via _modifyPosition",
+					"params": {
+						"amount": "The amount of liquidity to mint",
+						"data": "Any data that should be passed through to the callback",
+						"recipient": "The address for which the liquidity will be created",
+						"tickLower": "The lower tick of the position in which to add liquidity",
+						"tickUpper": "The upper tick of the position in which to add liquidity"
+					},
+					"returns": {
+						"amount0": "The amount of token0 that was paid to mint the given amount of liquidity. Matches the value in the callback",
+						"amount1": "The amount of token1 that was paid to mint the given amount of liquidity. Matches the value in the callback"
+					}
+				},
+				"observe(uint32[])": {
+					"details": "To get a time weighted average tick or liquidity-in-range, you must call this with two values, one representing the beginning of the period and another for the end of the period. E.g., to get the last hour time-weighted average tick, you must call it with secondsAgos = [3600, 0].The time weighted average tick represents the geometric time weighted average price of the pool, in log base sqrt(1.0001) of token1 / token0. The TickMath library can be used to go from a tick value to a ratio.",
+					"params": {
+						"secondsAgos": "From how long ago each cumulative tick and liquidity value should be returned"
+					},
+					"returns": {
+						"secondsPerLiquidityCumulativeX128s": "Cumulative seconds per liquidity-in-range value as of each `secondsAgos` from the current block timestamp",
+						"tickCumulatives": "Cumulative tick values as of each `secondsAgos` from the current block timestamp"
+					}
+				},
+				"setFeeProtocol(uint8,uint8)": {
+					"params": {
+						"feeProtocol0": "new protocol fee for token0 of the pool",
+						"feeProtocol1": "new protocol fee for token1 of the pool"
+					}
+				},
+				"snapshotCumulativesInside(int24,int24)": {
+					"details": "Snapshots must only be compared to other snapshots, taken over a period for which a position existed. I.e., snapshots cannot be compared if a position is not held for the entire period between when the first snapshot is taken and the second snapshot is taken.",
+					"params": {
+						"tickLower": "The lower tick of the range",
+						"tickUpper": "The upper tick of the range"
+					},
+					"returns": {
+						"secondsInside": "The snapshot of seconds per liquidity for the range",
+						"secondsPerLiquidityInsideX128": "The snapshot of seconds per liquidity for the range",
+						"tickCumulativeInside": "The snapshot of the tick accumulator for the range"
+					}
+				},
+				"swap(address,bool,int256,uint160,bytes)": {
+					"details": "The caller of this method receives a callback in the form of IUniswapV3SwapCallback#uniswapV3SwapCallback",
+					"params": {
+						"amountSpecified": "The amount of the swap, which implicitly configures the swap as exact input (positive), or exact output (negative)",
+						"data": "Any data to be passed through to the callback",
+						"recipient": "The address to receive the output of the swap",
+						"sqrtPriceLimitX96": "The Q64.96 sqrt price limit. If zero for one, the price cannot be less than this value after the swap. If one for zero, the price cannot be greater than this value after the swap",
+						"zeroForOne": "The direction of the swap, true for token0 to token1, false for token1 to token0"
+					},
+					"returns": {
+						"amount0": "The delta of the balance of token0 of the pool, exact when negative, minimum when positive",
+						"amount1": "The delta of the balance of token1 of the pool, exact when negative, minimum when positive"
+					}
+				}
+			},
+			"stateVariables": {
+				"factory": {
+					"return": "The contract address"
+				},
+				"fee": {
+					"return": "The fee"
+				},
+				"feeGrowthGlobal0X128": {
+					"details": "This value can overflow the uint256"
+				},
+				"feeGrowthGlobal1X128": {
+					"details": "This value can overflow the uint256"
+				},
+				"liquidity": {
+					"details": "This value has no relationship to the total liquidity across all ticks"
+				},
+				"maxLiquidityPerTick": {
+					"details": "This parameter is enforced per tick to prevent liquidity from overflowing a uint128 at any point, and also prevents out-of-range liquidity from being used to prevent adding in-range liquidity to a pool",
+					"return": "The max amount of liquidity per tick"
+				},
+				"observations": {
+					"details": "You most likely want to use #observe() instead of this method to get an observation as of some amount of time ago, rather than at a specific index in the array.",
+					"params": {
+						"index": "The element of the observations array to fetch"
+					},
+					"return": "blockTimestamp The timestamp of the observation, Returns tickCumulative the tick multiplied by seconds elapsed for the life of the pool as of the observation timestamp, Returns secondsPerLiquidityCumulativeX128 the seconds per in range liquidity for the life of the pool as of the observation timestamp, Returns initialized whether the observation has been initialized and the values are safe to use"
+				},
+				"positions": {
+					"params": {
+						"key": "The position's key is a hash of a preimage composed by the owner, tickLower and tickUpper"
+					},
+					"return": "_liquidity The amount of liquidity in the position, Returns feeGrowthInside0LastX128 fee growth of token0 inside the tick range as of the last mint/burn/poke, Returns feeGrowthInside1LastX128 fee growth of token1 inside the tick range as of the last mint/burn/poke, Returns tokensOwed0 the computed amount of token0 owed to the position as of the last mint/burn/poke, Returns tokensOwed1 the computed amount of token1 owed to the position as of the last mint/burn/poke"
+				},
+				"protocolFees": {
+					"details": "Protocol fees will never exceed uint128 max in either token"
+				},
+				"slot0": {
+					"return": "sqrtPriceX96 The current price of the pool as a sqrt(token1/token0) Q64.96 value tick The current tick of the pool, i.e. according to the last tick transition that was run. This value may not always be equal to SqrtTickMath.getTickAtSqrtRatio(sqrtPriceX96) if the price is on a tick boundary. observationIndex The index of the last oracle observation that was written, observationCardinality The current maximum number of observations stored in the pool, observationCardinalityNext The next maximum number of observations, to be updated when the observation. feeProtocol The protocol fee for both tokens of the pool. Encoded as two 4 bit values, where the protocol fee of token1 is shifted 4 bits and the protocol fee of token0 is the lower 4 bits. Used as the denominator of a fraction of the swap fee, e.g. 4 means 1/4th of the swap fee. unlocked Whether the pool is currently locked to reentrancy"
+				},
+				"tickSpacing": {
+					"details": "Ticks can only be used at multiples of this value, minimum of 1 and always positive e.g.: a tickSpacing of 3 means ticks can be initialized every 3rd tick, i.e., ..., -6, -3, 0, 3, 6, ... This value is an int24 to avoid casting even though it is always positive.",
+					"return": "The tick spacing"
+				},
+				"ticks": {
+					"params": {
+						"tick": "The tick to look up"
+					},
+					"return": "liquidityGross the total amount of position liquidity that uses the pool either as tick lower or tick upper, liquidityNet how much liquidity changes when the pool price crosses the tick, feeGrowthOutside0X128 the fee growth on the other side of the tick from the current tick in token0, feeGrowthOutside1X128 the fee growth on the other side of the tick from the current tick in token1, tickCumulativeOutside the cumulative tick value on the other side of the tick from the current tick secondsPerLiquidityOutsideX128 the seconds spent per liquidity on the other side of the tick from the current tick, secondsOutside the seconds spent on the other side of the tick from the current tick, initialized Set to true if the tick is initialized, i.e. liquidityGross is greater than 0, otherwise equal to false. Outside values can only be used if the tick is initialized, i.e. if liquidityGross is greater than 0. In addition, these values are only relative and must be used only in comparison to previous snapshots for a specific position."
+				},
+				"token0": {
+					"return": "The token contract address"
+				},
+				"token1": {
+					"return": "The token contract address"
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"events": {
+				"Burn(address,int24,int24,uint128,uint256,uint256)": {
+					"notice": "Emitted when a position's liquidity is removed"
+				},
+				"Collect(address,address,int24,int24,uint128,uint128)": {
+					"notice": "Emitted when fees are collected by the owner of a position"
+				},
+				"CollectProtocol(address,address,uint128,uint128)": {
+					"notice": "Emitted when the collected protocol fees are withdrawn by the factory owner"
+				},
+				"Flash(address,address,uint256,uint256,uint256,uint256)": {
+					"notice": "Emitted by the pool for any flashes of token0/token1"
+				},
+				"IncreaseObservationCardinalityNext(uint16,uint16)": {
+					"notice": "Emitted by the pool for increases to the number of observations that can be stored"
+				},
+				"Initialize(uint160,int24)": {
+					"notice": "Emitted exactly once by a pool when #initialize is first called on the pool"
+				},
+				"Mint(address,address,int24,int24,uint128,uint256,uint256)": {
+					"notice": "Emitted when liquidity is minted for a given position"
+				},
+				"SetFeeProtocol(uint8,uint8,uint8,uint8)": {
+					"notice": "Emitted when the protocol fee is changed by the pool"
+				},
+				"Swap(address,address,int256,int256,uint160,uint128,int24)": {
+					"notice": "Emitted by the pool for any swaps between token0 and token1"
+				}
+			},
+			"kind": "user",
+			"methods": {
+				"burn(int24,int24,uint128)": {
+					"notice": "Burn liquidity from the sender and account tokens owed for the liquidity to the position"
+				},
+				"collect(address,int24,int24,uint128,uint128)": {
+					"notice": "Collects tokens owed to a position"
+				},
+				"collectProtocol(address,uint128,uint128)": {
+					"notice": "Collect the protocol fee accrued to the pool"
+				},
+				"factory()": {
+					"notice": "The contract that deployed the pool, which must adhere to the IUniswapV3Factory interface"
+				},
+				"fee()": {
+					"notice": "The pool's fee in hundredths of a bip, i.e. 1e-6"
+				},
+				"feeGrowthGlobal0X128()": {
+					"notice": "The fee growth as a Q128.128 fees of token0 collected per unit of liquidity for the entire life of the pool"
+				},
+				"feeGrowthGlobal1X128()": {
+					"notice": "The fee growth as a Q128.128 fees of token1 collected per unit of liquidity for the entire life of the pool"
+				},
+				"flash(address,uint256,uint256,bytes)": {
+					"notice": "Receive token0 and/or token1 and pay it back, plus a fee, in the callback"
+				},
+				"increaseObservationCardinalityNext(uint16)": {
+					"notice": "Increase the maximum number of price and liquidity observations that this pool will store"
+				},
+				"initialize(uint160)": {
+					"notice": "Sets the initial price for the pool"
+				},
+				"liquidity()": {
+					"notice": "The currently in range liquidity available to the pool"
+				},
+				"maxLiquidityPerTick()": {
+					"notice": "The maximum amount of position liquidity that can use any tick in the range"
+				},
+				"mint(address,int24,int24,uint128,bytes)": {
+					"notice": "Adds liquidity for the given recipient/tickLower/tickUpper position"
+				},
+				"observations(uint256)": {
+					"notice": "Returns data about a specific observation index"
+				},
+				"observe(uint32[])": {
+					"notice": "Returns the cumulative tick and liquidity as of each timestamp `secondsAgo` from the current block timestamp"
+				},
+				"positions(bytes32)": {
+					"notice": "Returns the information about a position by the position's key"
+				},
+				"protocolFees()": {
+					"notice": "The amounts of token0 and token1 that are owed to the protocol"
+				},
+				"setFeeProtocol(uint8,uint8)": {
+					"notice": "Set the denominator of the protocol's % share of the fees"
+				},
+				"slot0()": {
+					"notice": "The 0th storage slot in the pool stores many values, and is exposed as a single method to save gas when accessed externally."
+				},
+				"snapshotCumulativesInside(int24,int24)": {
+					"notice": "Returns a snapshot of the tick cumulative, seconds per liquidity and seconds inside a tick range"
+				},
+				"swap(address,bool,int256,uint160,bytes)": {
+					"notice": "Swap token0 for token1, or token1 for token0"
+				},
+				"tickBitmap(int16)": {
+					"notice": "Returns 256 packed tick initialized boolean values. See TickBitmap for more information"
+				},
+				"tickSpacing()": {
+					"notice": "The pool tick spacing"
+				},
+				"ticks(int24)": {
+					"notice": "Look up information about a specific tick in the pool"
+				},
+				"token0()": {
+					"notice": "The first of the two tokens of the pool, sorted by address"
+				},
+				"token1()": {
+					"notice": "The second of the two tokens of the pool, sorted by address"
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"SushiSwap-V3(copy)//UniswapV3Pool.sol": "UniswapV3Pool"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"SushiSwap-V3(copy)//UniswapV3Pool.sol": {
+			"keccak256": "0xac32b38529bfc35a757151cb4fe56b6ccb877305a47873311379480a169ebf47",
+			"license": "BUSL-1.1",
+			"urls": [
+				"bzz-raw://e7f6093f1eba9b694b3d30c6bd549a14c64342bb6c2b5eb27bd9528a87f62bde",
+				"dweb:/ipfs/QmUfJT5ZvUDKvunVhM9H7Dwvn5KDsNyx9LUcTrtu46gAQi"
+			]
+		},
+		"SushiSwap-V3(copy)/NoDelegateCall.sol": {
+			"keccak256": "0xc250e1f7f0ac02418d821ae638bd7fa3227442d61e45318a4ea9b0ea3010565b",
+			"license": "BUSL-1.1",
+			"urls": [
+				"bzz-raw://6e9d5b72e08722b2b15319f8b69aaa4e850a710d41439d3bbb3132e0be761f3a",
+				"dweb:/ipfs/QmSufjiDPutdX2j1NsDtTVkM7ZCMCVmQ7Qt7hc2FQgaBDm"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/IERC20Minimal.sol": {
+			"keccak256": "0xa94e35bfeb7cf4b1da262bd4f12561a351a825c0329c7ec4e8dbe7f7a2026339",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://4652e46b9cd15f8c72b2386d7df91091239445683358d74f4c9f57d26642e772",
+				"dweb:/ipfs/QmUY1ABTdHiJPfpUdAgeR8n4krKzBTctRiEZ8jzivXE71J"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/IUniswapV3Factory.sol": {
+			"keccak256": "0x8e74ca33ba9c2010c6ea008d3cbc0164648135de353444623168ca7c38ad4f0b",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://a7a7f5c60589e92563be077fe9093974371f854c763b46e89222d74fbb1669c1",
+				"dweb:/ipfs/QmXyW11CguxCnsfY66dE28sC2ycjy6dq1xsSVNERUNf9nv"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/IUniswapV3Pool.sol": {
+			"keccak256": "0x2ca73e53d1f99e002cfb24e16830ca59fe88140389eabc3a39632f1d1ec53fae",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://4bfb8ae8e48532adf30074693533c899dd563b5bf3fb75dc4c4505c577035a5d",
+				"dweb:/ipfs/Qmc3BnnRa5XkpQKLcMhzSwATK9kDw9kpbv98LwRecuRwm2"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/IUniswapV3PoolDeployer.sol": {
+			"keccak256": "0x910976db6d86b03a0b05d370c0aa5929c87fcab42f83d12a4593c189e0afff83",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://d668c045bf87608f925353e54016a1d6bab8880b15dfd9ba4e1400b417bba6fc",
+				"dweb:/ipfs/QmThh6wnKRgcZrwhPrAXVPeZz1m8ipP643CSAzogcfwmBh"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/callback/IUniswapV3FlashCallback.sol": {
+			"keccak256": "0x077a3c327209081edd0ac1461777bc3e15e56e6841d51d80dd73b971fc3c2d92",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://eaeb818038fab6188b36cff4baa8caf24a474f8795fa27a6b1b6517649efd205",
+				"dweb:/ipfs/QmcqDZvzAoKgmhYD8NXsEh2XFRGe7pJB6RHN2YcjBHcdw6"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/callback/IUniswapV3MintCallback.sol": {
+			"keccak256": "0x0e36a3db68d8981c321213070aadf4462a53aac2ccfe00a8b5876425887280b3",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://ddb414e455c676dce08702c8f9387805b77b6c62b287657f5f2d69d9276b1e4b",
+				"dweb:/ipfs/QmPVhdymsMe1P7UEBoL1HiES4g9KxaKo6C7Txvwk8EwdqR"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/callback/IUniswapV3SwapCallback.sol": {
+			"keccak256": "0x9af9346d17d873c1db5ae2a62173b963a304fcd788e9213a06c4bc3236e05d9d",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://ee44acb378691885e9d787228b30fe379cbd5dac0d38129963c7164d14fea515",
+				"dweb:/ipfs/QmccpjEgdkN2AqeNaMmmn5nTZ1gdHjKoEUdFggZt6xtXrz"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/pool/IUniswapV3PoolActions.sol": {
+			"keccak256": "0x5f05142d12a74d9a7975c0a3b85e2b9e3491ae4203f464826e66ab5e93ddd491",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://6975a6bdd6d7bba73b60b1d14e3a9799fe1ccfa04efa6ceb8cd926ddd668f033",
+				"dweb:/ipfs/QmXGPRRaMBGWe8Fa77MmaScMsV8dPEVqNDjYUWLSsfDv47"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/pool/IUniswapV3PoolDerivedState.sol": {
+			"keccak256": "0x46c160a13fa50e6d0a0bcfbf3e8e015706509dee2d39bef4b3c1fa287e9c1d24",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://17060f96146d85a2043c5755ad0cd0382b4f45bf86a2ebf8a2a2ef6c015fce97",
+				"dweb:/ipfs/QmVaPc9cwqfwHG6zc4STYVSJpNasEbwajts2qmLBW9pZxq"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/pool/IUniswapV3PoolEvents.sol": {
+			"keccak256": "0x4ec071f0e2c56173b4097e9b3dbbf67ea70812aa6c13c2e032cebe0f34fecb72",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://94aa1ce45f9f7216572df10fdbbd4bef002d1e4f5656f3733616fa589d3dd21d",
+				"dweb:/ipfs/QmR1W7yRVWcPPQq7d6tAMn7XeRChBWXwxZwUxUG3xcNK4b"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/pool/IUniswapV3PoolImmutables.sol": {
+			"keccak256": "0xcc360101a1c36e564fe1226f84737c78dfe49f4cee94039f3dbd0074d347c77f",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://c48c11113ac3759160a4e84a4b888b2c201fa557f6c8f31c9ecd372b7fed2cd9",
+				"dweb:/ipfs/QmQHpwUKcCoAhvHYvL8pmp3qhQPjHXPeSJFtzNg4Mz5Prt"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/pool/IUniswapV3PoolOwnerActions.sol": {
+			"keccak256": "0xb170f74edba149968eef1af2c5bf83bc4a16d8f49415879a5d55cedc06b93a6e",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://6e9c40f732ac3eb6896a33d52f2aaa70fc5c2ab0090d06a74a32622c4b16ca5b",
+				"dweb:/ipfs/QmQupR7LuZdvQxSxF8oXw56mrvTGdP4c7iRFEoT1mVsozx"
+			]
+		},
+		"SushiSwap-V3(copy)/interfaces/pool/IUniswapV3PoolState.sol": {
+			"keccak256": "0x2e1c397d6632c2b6eced272a465809cb5bbdcdc707da52309f9d7289fc104649",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://d6b84ec131f94ec25ee7c905536176f46c3cd14769df6b5c8cf5abe28cdaaedd",
+				"dweb:/ipfs/QmeAgvru8cg7ZQ7Lub1iwSKrvWgk4nFkZjFT9stBKHg9dQ"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/BitMath.sol": {
+			"keccak256": "0x130ebf65a8e599be3179dfda0c311b76626ca9103abdb4b5497ddc09b58a0e4d",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://3bb12504663b18c07a9b88fa79476837f75e880dee6f2edfd0a955fc618f9138",
+				"dweb:/ipfs/QmSMa4zzccu2bRAi4AVhp1975fnqgWDbctMChJgS2kXJSH"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/FixedPoint128.sol": {
+			"keccak256": "0xb0b9d432b40f4ce72489fbe8ddaae9ef70dd8389a53aba2b9caa4c8e49dcb5c5",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://157067d515798adb7cebc35b2a0c019cc1fade75824289f0264a3d74cf57628e",
+				"dweb:/ipfs/QmayeTPe4ggqs4UJ8LYbqttdwx7UYpHxtpLxQ2YZxENKuR"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/FixedPoint96.sol": {
+			"keccak256": "0x5e7f85b1833eec4c8f9e147b811be8ee73322ce4c9b04cc0ef52059869a44e99",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://ff60499c797a3ac3271b6dfafd3830f15639d9914d2d55248a8322212a783349",
+				"dweb:/ipfs/QmV66KmY771QsfxwH9GHbjeayWVCu23MZFUawcrhMgHe6C"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/FullMath.sol": {
+			"keccak256": "0x9ab8b92598ea598c7f082135a8c73588e6958959a2b93e3bf0d20b12f23d32a1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c28e8c51dd613bdae8702facee6f3579c951f39dab84c0fee19a9bc820402caa",
+				"dweb:/ipfs/QmNufXvMh3bA6oWZvtxSEzKh38HnYwkzZURUAThS5jjkRW"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/LiquidityMath.sol": {
+			"keccak256": "0xa0b3300c45e77882f5f82be0bb640e2528e84fa1c69ad1be3f4f66937ee5cff4",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://11620cad6d7549cc5e62c59b0b1eff7d72b43a59f5be7a443d5e464c6a2cd834",
+				"dweb:/ipfs/QmRnpA4MYyBkaRYZhrBikNWdLSWeo7H5Yaa8hWrGsadC9r"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/LowGasSafeMath.sol": {
+			"keccak256": "0x1a2135889334177d6712a0d248c12e694088d9802d563d29a0b04deed78dbd2f",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://6405545a5bd71938f35be9bf500ee7ddfe63545e3e607cbe62a5c1234b52453e",
+				"dweb:/ipfs/QmRFRDPpWo2V6qYvLZHTGngtEAvnhPBmjaGvYnjeJDfW9S"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/Oracle.sol": {
+			"keccak256": "0x2a10ee9e6536b5b56e2a21fdaaeee98bea343d73fb1cb3827afbce17e2030d84",
+			"license": "BUSL-1.1",
+			"urls": [
+				"bzz-raw://9b849c29090237c8bfb9e71a514dd25534dd307742fad1a8de85c788eb27cf23",
+				"dweb:/ipfs/QmbV6WEqa59efHrd5YCbmmGTLxjDQ9TFzmXmuuE8xmLb5Q"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/Position.sol": {
+			"keccak256": "0x1589dad61a7de0330bf1ae76cae7a3cd83bf0a2b7969f3b11fd6ebbdf9349297",
+			"license": "BUSL-1.1",
+			"urls": [
+				"bzz-raw://df9fca379a6d749fa29e7a058b63405ec7d1718fc306e794d88b48eaa1e1b199",
+				"dweb:/ipfs/QmZXwa8D9dNrJ44xBNsgsXnzyYm1WsvTKzBEu26zGvTaRL"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/SafeCast.sol": {
+			"keccak256": "0x382c281d03b58ee934b581badda07a1b9da325420bd871860d4728d5989754d9",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://23b54388f840f3bb0f3cd28a860c0a2397a03ab5ba389be301c16d1142f87a1c",
+				"dweb:/ipfs/QmTmBby4iUPVsbLDQqWPPwMxNe9EjjSVtpmBzLswjgAVyw"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/SqrtPriceMath.sol": {
+			"keccak256": "0x4a0e0b2e21a730e9f68b37b920b6832c7f307458063208fc093b2f5546b99e46",
+			"license": "BUSL-1.1",
+			"urls": [
+				"bzz-raw://e272de4045846af551ee711b0bcb0437d13ce672c2ec01a300571decb1276365",
+				"dweb:/ipfs/QmQxuh3WKRDdw4fQdu9Kyxw3xCb8yRP6d9diwm1BZDsCSg"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/SwapMath.sol": {
+			"keccak256": "0xb41edafc90991a19b7bb63c00b206c9ee8804706150eb5c92c09950b72784bc6",
+			"license": "BUSL-1.1",
+			"urls": [
+				"bzz-raw://53cb9a40bca4bba26da985b7449e991e1bbe22c6fc06b259fec0505118dc942e",
+				"dweb:/ipfs/QmaMUvTuGNbEQxVccATFboj4MPGaPxMbw65v4Znb2DQgWV"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/Tick.sol": {
+			"keccak256": "0x6553aa835f83932aa8cf42edbe2bd71cf380616e75cfb3530ad68a2b8d10b8ad",
+			"license": "BUSL-1.1",
+			"urls": [
+				"bzz-raw://69352bc4021cf4e8c38dbe72b9dce0a67ebbc9a3e4f62a3ec87fa31400f620e8",
+				"dweb:/ipfs/QmYYV3pkoikPmzfnnS78SZKzzqdATyJVzbE1EUCHSvSJeM"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/TickBitmap.sol": {
+			"keccak256": "0x0bb4da1bcf9eefdda693b41d415b66d7122b60e52ff73e141045b7645d16b8e6",
+			"license": "BUSL-1.1",
+			"urls": [
+				"bzz-raw://0b9582aa5c003ee47e88d582e11431cdb8211ff95ef17cd52860310ffe5fa32d",
+				"dweb:/ipfs/QmS7SojyXxWogKq6WdRzAEkTVpH4JadFRSVip9k48Dd6gu"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/TickMath.sol": {
+			"keccak256": "0x2adfa70212ba17db16d743c3c29559e679b756093ab9bf5a350548fd4528c134",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://0f643791a45c7036c2a76f661423c2e9d44b269a632d5c5ce5e6bedf8da28d08",
+				"dweb:/ipfs/QmVUefRS6ScHGED6QvBnbL3MhPe8sWXz652wGcZv1uNd3c"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/TransferHelper.sol": {
+			"keccak256": "0x98ec3875952f2d55b37ede69dfeb45156d05b2b94d67d04152e62f1faad11fd0",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://9542c4f25a0009197ddf6da76e3d456bb4178d6d04731676f18bd20ea0c01f3b",
+				"dweb:/ipfs/QmU7Uxnu5Ne8jJaRRoaKjM3e4UxtbZFnKUJxNi9ajksSyu"
+			]
+		},
+		"SushiSwap-V3(copy)/libraries/UnsafeMath.sol": {
+			"keccak256": "0xe972601e9dd8bc991dc92a5407ec873ccf2930ea4d1bbe1c69b08ab0b7d4cdbb",
+			"license": "GPL-2.0-or-later",
+			"urls": [
+				"bzz-raw://68faf60164d640340dec667bee1fc5d5d3e11a8f8b41fc91135b978622151d83",
+				"dweb:/ipfs/QmaJDvKRSzBgKNWomTdoDCEMp1qAUNAfAAsPjE6yWwJjST"
+			]
+		}
+	},
+	"version": 1
+}

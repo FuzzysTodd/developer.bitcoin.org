@@ -103,7 +103,17 @@ library Chainlink {
   }
 
   /**
-   * @notice Adds a uint256 value to the request with a given key name
+   * @notice Adds a uint256 value to the reque
+  function addBytes(Request memory self, string memory key, bytes memory value) internal pure {
+    self.buf.encodeString(key);
+    self.buf.encodeBytes(value);
+  }
+
+  /**
+   * @notice Adds a int256 value to the request with a given key name
+   * @param self The initialized request
+   * @param key The name of the key
+   * @param value The int256 value to addst with a given key name
    * @param self The initialized request
    * @param key The name of the key
    * @param value The uint256 value to add
