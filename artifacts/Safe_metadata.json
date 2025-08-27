@@ -1,0 +1,1462 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "AddedOwner",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "approvedHash",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "ApproveHash",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "handler",
+						"type": "address"
+					}
+				],
+				"name": "ChangedFallbackHandler",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "guard",
+						"type": "address"
+					}
+				],
+				"name": "ChangedGuard",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "threshold",
+						"type": "uint256"
+					}
+				],
+				"name": "ChangedThreshold",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "module",
+						"type": "address"
+					}
+				],
+				"name": "DisabledModule",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "module",
+						"type": "address"
+					}
+				],
+				"name": "EnabledModule",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "txHash",
+						"type": "bytes32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "payment",
+						"type": "uint256"
+					}
+				],
+				"name": "ExecutionFailure",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "module",
+						"type": "address"
+					}
+				],
+				"name": "ExecutionFromModuleFailure",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "module",
+						"type": "address"
+					}
+				],
+				"name": "ExecutionFromModuleSuccess",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "txHash",
+						"type": "bytes32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "payment",
+						"type": "uint256"
+					}
+				],
+				"name": "ExecutionSuccess",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "RemovedOwner",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "SafeReceived",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "initiator",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address[]",
+						"name": "owners",
+						"type": "address[]"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "threshold",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "initializer",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "fallbackHandler",
+						"type": "address"
+					}
+				],
+				"name": "SafeSetup",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "msgHash",
+						"type": "bytes32"
+					}
+				],
+				"name": "SignMsg",
+				"type": "event"
+			},
+			{
+				"stateMutability": "nonpayable",
+				"type": "fallback"
+			},
+			{
+				"inputs": [],
+				"name": "VERSION",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_threshold",
+						"type": "uint256"
+					}
+				],
+				"name": "addOwnerWithThreshold",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "hashToApprove",
+						"type": "bytes32"
+					}
+				],
+				"name": "approveHash",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"name": "approvedHashes",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_threshold",
+						"type": "uint256"
+					}
+				],
+				"name": "changeThreshold",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "dataHash",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					},
+					{
+						"internalType": "bytes",
+						"name": "signatures",
+						"type": "bytes"
+					},
+					{
+						"internalType": "uint256",
+						"name": "requiredSignatures",
+						"type": "uint256"
+					}
+				],
+				"name": "checkNSignatures",
+				"outputs": [],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "dataHash",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					},
+					{
+						"internalType": "bytes",
+						"name": "signatures",
+						"type": "bytes"
+					}
+				],
+				"name": "checkSignatures",
+				"outputs": [],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "prevModule",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "module",
+						"type": "address"
+					}
+				],
+				"name": "disableModule",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "domainSeparator",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "module",
+						"type": "address"
+					}
+				],
+				"name": "enableModule",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					},
+					{
+						"internalType": "enum Enum.Operation",
+						"name": "operation",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint256",
+						"name": "safeTxGas",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "baseGas",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "gasPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "gasToken",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "refundReceiver",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_nonce",
+						"type": "uint256"
+					}
+				],
+				"name": "encodeTransactionData",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					},
+					{
+						"internalType": "enum Enum.Operation",
+						"name": "operation",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint256",
+						"name": "safeTxGas",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "baseGas",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "gasPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "gasToken",
+						"type": "address"
+					},
+					{
+						"internalType": "address payable",
+						"name": "refundReceiver",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes",
+						"name": "signatures",
+						"type": "bytes"
+					}
+				],
+				"name": "execTransaction",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "success",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					},
+					{
+						"internalType": "enum Enum.Operation",
+						"name": "operation",
+						"type": "uint8"
+					}
+				],
+				"name": "execTransactionFromModule",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "success",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					},
+					{
+						"internalType": "enum Enum.Operation",
+						"name": "operation",
+						"type": "uint8"
+					}
+				],
+				"name": "execTransactionFromModuleReturnData",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "success",
+						"type": "bool"
+					},
+					{
+						"internalType": "bytes",
+						"name": "returnData",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getChainId",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "start",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "pageSize",
+						"type": "uint256"
+					}
+				],
+				"name": "getModulesPaginated",
+				"outputs": [
+					{
+						"internalType": "address[]",
+						"name": "array",
+						"type": "address[]"
+					},
+					{
+						"internalType": "address",
+						"name": "next",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getOwners",
+				"outputs": [
+					{
+						"internalType": "address[]",
+						"name": "",
+						"type": "address[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "offset",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "length",
+						"type": "uint256"
+					}
+				],
+				"name": "getStorageAt",
+				"outputs": [
+					{
+						"internalType": "bytes",
+						"name": "",
+						"type": "bytes"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getThreshold",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					},
+					{
+						"internalType": "enum Enum.Operation",
+						"name": "operation",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint256",
+						"name": "safeTxGas",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "baseGas",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "gasPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "gasToken",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "refundReceiver",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_nonce",
+						"type": "uint256"
+					}
+				],
+				"name": "getTransactionHash",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "module",
+						"type": "address"
+					}
+				],
+				"name": "isModuleEnabled",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "isOwner",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "nonce",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "prevOwner",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_threshold",
+						"type": "uint256"
+					}
+				],
+				"name": "removeOwner",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "handler",
+						"type": "address"
+					}
+				],
+				"name": "setFallbackHandler",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "guard",
+						"type": "address"
+					}
+				],
+				"name": "setGuard",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "_owners",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_threshold",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes",
+						"name": "data",
+						"type": "bytes"
+					},
+					{
+						"internalType": "address",
+						"name": "fallbackHandler",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "paymentToken",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "payment",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address payable",
+						"name": "paymentReceiver",
+						"type": "address"
+					}
+				],
+				"name": "setup",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"name": "signedMessages",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "targetContract",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes",
+						"name": "calldataPayload",
+						"type": "bytes"
+					}
+				],
+				"name": "simulateAndRevert",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "prevOwner",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "oldOwner",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "swapOwner",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
+		"devdoc": {
+			"author": "Stefan George - @Georgi87Richard Meissner - @rmeissner",
+			"details": "Most important concepts:      - Threshold: Number of required confirmations for a Safe transaction.      - Owners: List of addresses that control the Safe. They are the only ones that can add/remove owners, change the threshold and        approve transactions. Managed in `OwnerManager`.      - Transaction Hash: Hash of a transaction is calculated using the EIP-712 typed structured data hashing scheme.      - Nonce: Each transaction should have a different nonce to prevent replay attacks.      - Signature: A valid signature of an owner of the Safe for a transaction hash.      - Guard: Guard is a contract that can execute pre- and post- transaction checks. Managed in `GuardManager`.      - Modules: Modules are contracts that can be used to extend the write functionality of a Safe. Managed in `ModuleManager`.      - Fallback: Fallback handler is a contract that can provide additional read-only functional for Safe. Managed in `FallbackManager`.      Note: This version of the implementation contract doesn't emit events for the sake of gas efficiency and therefore requires a tracing node for indexing/      For the events-based implementation see `SafeL2.sol`.",
+			"kind": "dev",
+			"methods": {
+				"addOwnerWithThreshold(address,uint256)": {
+					"details": "This can only be done via a Safe transaction.",
+					"params": {
+						"_threshold": "New threshold.",
+						"owner": "New owner address."
+					}
+				},
+				"approveHash(bytes32)": {
+					"details": "This can be used with a pre-approved hash transaction signature.      IMPORTANT: The approved hash stays approved forever. There's no revocation mechanism, so it behaves similarly to ECDSA signatures",
+					"params": {
+						"hashToApprove": "The hash to mark as approved for signatures that are verified by this contract."
+					}
+				},
+				"changeThreshold(uint256)": {
+					"details": "This can only be done via a Safe transaction.",
+					"params": {
+						"_threshold": "New threshold."
+					}
+				},
+				"checkNSignatures(bytes32,bytes,bytes,uint256)": {
+					"details": "Since the EIP-1271 does an external call, be mindful of reentrancy attacks.",
+					"params": {
+						"data": "That should be signed (this is passed to an external validator contract)",
+						"dataHash": "Hash of the data (could be either a message hash or transaction hash)",
+						"requiredSignatures": "Amount of required valid signatures.",
+						"signatures": "Signature data that should be verified.                   Can be packed ECDSA signature ({bytes32 r}{bytes32 s}{uint8 v}), contract signature (EIP-1271) or approved hash."
+					}
+				},
+				"checkSignatures(bytes32,bytes,bytes)": {
+					"params": {
+						"data": "That should be signed (this is passed to an external validator contract)",
+						"dataHash": "Hash of the data (could be either a message hash or transaction hash)",
+						"signatures": "Signature data that should be verified.                   Can be packed ECDSA signature ({bytes32 r}{bytes32 s}{uint8 v}), contract signature (EIP-1271) or approved hash."
+					}
+				},
+				"disableModule(address,address)": {
+					"details": "This can only be done via a Safe transaction.",
+					"params": {
+						"module": "Module to be removed.",
+						"prevModule": "Previous module in the modules linked list."
+					}
+				},
+				"domainSeparator()": {
+					"details": "Returns the domain separator for this contract, as defined in the EIP-712 standard.",
+					"returns": {
+						"_0": "bytes32 The domain separator hash."
+					}
+				},
+				"enableModule(address)": {
+					"details": "This can only be done via a Safe transaction.",
+					"params": {
+						"module": "Module to be whitelisted."
+					}
+				},
+				"encodeTransactionData(address,uint256,bytes,uint8,uint256,uint256,uint256,address,address,uint256)": {
+					"params": {
+						"_nonce": "Transaction nonce.",
+						"baseGas": "Gas costs for that are independent of the transaction execution(e.g. base transaction fee, signature check, payment of the refund)",
+						"data": "Data payload.",
+						"gasPrice": "Maximum gas price that should be used for this transaction.",
+						"gasToken": "Token address (or 0 if ETH) that is used for the payment.",
+						"operation": "Operation type.",
+						"refundReceiver": "Address of receiver of gas payment (or 0 if tx.origin).",
+						"safeTxGas": "Gas that should be used for the safe transaction.",
+						"to": "Destination address.",
+						"value": "Ether value."
+					},
+					"returns": {
+						"_0": "Transaction hash bytes."
+					}
+				},
+				"execTransaction(address,uint256,bytes,uint8,uint256,uint256,uint256,address,address,bytes)": {
+					"details": "The fees are always transferred, even if the user transaction fails.      This method doesn't perform any sanity check of the transaction, such as:      - if the contract at `to` address has code or not      - if the `gasToken` is a contract or not      It is the responsibility of the caller to perform such checks.",
+					"params": {
+						"baseGas": "Gas costs that are independent of the transaction execution(e.g. base transaction fee, signature check, payment of the refund)",
+						"data": "Data payload of Safe transaction.",
+						"gasPrice": "Gas price that should be used for the payment calculation.",
+						"gasToken": "Token address (or 0 if ETH) that is used for the payment.",
+						"operation": "Operation type of Safe transaction.",
+						"refundReceiver": "Address of receiver of gas payment (or 0 if tx.origin).",
+						"safeTxGas": "Gas that should be used for the Safe transaction.",
+						"signatures": "Signature data that should be verified.                   Can be packed ECDSA signature ({bytes32 r}{bytes32 s}{uint8 v}), contract signature (EIP-1271) or approved hash.",
+						"to": "Destination address of Safe transaction.",
+						"value": "Ether value of Safe transaction."
+					},
+					"returns": {
+						"success": "Boolean indicating transaction's success."
+					}
+				},
+				"execTransactionFromModule(address,uint256,bytes,uint8)": {
+					"details": "Function is virtual to allow overriding for L2 singleton to emit an event for indexing.",
+					"params": {
+						"data": "Data payload of module transaction.",
+						"operation": "Operation type of module transaction.",
+						"to": "Destination address of module transaction.",
+						"value": "Ether value of module transaction."
+					},
+					"returns": {
+						"success": "Boolean flag indicating if the call succeeded."
+					}
+				},
+				"execTransactionFromModuleReturnData(address,uint256,bytes,uint8)": {
+					"params": {
+						"data": "Data payload of module transaction.",
+						"operation": "Operation type of module transaction.",
+						"to": "Destination address of module transaction.",
+						"value": "Ether value of module transaction."
+					},
+					"returns": {
+						"returnData": "Data returned by the call.",
+						"success": "Boolean flag indicating if the call succeeded."
+					}
+				},
+				"getChainId()": {
+					"returns": {
+						"_0": "The ID of the current chain as a uint256."
+					}
+				},
+				"getModulesPaginated(address,uint256)": {
+					"params": {
+						"pageSize": "Maximum number of modules that should be returned. Has to be > 0",
+						"start": "Start of the page. Has to be a module or start pointer (0x1 address)"
+					},
+					"returns": {
+						"array": "Array of modules.",
+						"next": "Start of the next page."
+					}
+				},
+				"getOwners()": {
+					"returns": {
+						"_0": "Array of Safe owners."
+					}
+				},
+				"getStorageAt(uint256,uint256)": {
+					"params": {
+						"length": "- the number of words (32 bytes) of data to read",
+						"offset": "- the offset in the current contract's storage in words to start reading from"
+					},
+					"returns": {
+						"_0": "the bytes that were read."
+					}
+				},
+				"getThreshold()": {
+					"returns": {
+						"_0": "Threshold number."
+					}
+				},
+				"getTransactionHash(address,uint256,bytes,uint8,uint256,uint256,uint256,address,address,uint256)": {
+					"params": {
+						"_nonce": "Transaction nonce.",
+						"baseGas": "Gas costs for data used to trigger the safe transaction.",
+						"data": "Data payload.",
+						"gasPrice": "Maximum gas price that should be used for this transaction.",
+						"gasToken": "Token address (or 0 if ETH) that is used for the payment.",
+						"operation": "Operation type.",
+						"refundReceiver": "Address of receiver of gas payment (or 0 if tx.origin).",
+						"safeTxGas": "Gas that should be used for the safe transaction.",
+						"to": "Destination address.",
+						"value": "Ether value."
+					},
+					"returns": {
+						"_0": "Transaction hash."
+					}
+				},
+				"isModuleEnabled(address)": {
+					"returns": {
+						"_0": "True if the module is enabled"
+					}
+				},
+				"isOwner(address)": {
+					"returns": {
+						"_0": "Boolean if owner is an owner of the Safe."
+					}
+				},
+				"removeOwner(address,address,uint256)": {
+					"details": "This can only be done via a Safe transaction.",
+					"params": {
+						"_threshold": "New threshold.",
+						"owner": "Owner address to be removed.",
+						"prevOwner": "Owner that pointed to the owner to be removed in the linked list"
+					}
+				},
+				"setFallbackHandler(address)": {
+					"details": "Only fallback calls without value and with data will be forwarded.      This can only be done via a Safe transaction.      Cannot be set to the Safe itself.",
+					"params": {
+						"handler": "contract to handle fallback calls."
+					}
+				},
+				"setGuard(address)": {
+					"details": "Set a guard that checks transactions before execution      This can only be done via a Safe transaction.      ⚠️ IMPORTANT: Since a guard has full power to block Safe transaction execution,        a broken guard can cause a denial of service for the Safe. Make sure to carefully        audit the guard code and design recovery mechanisms.",
+					"params": {
+						"guard": "The address of the guard to be used or the 0 address to disable the guard"
+					}
+				},
+				"setup(address[],uint256,address,bytes,address,address,uint256,address)": {
+					"details": "This method can only be called once.      If a proxy was created without setting up, anyone can call setup and claim the proxy.",
+					"params": {
+						"_owners": "List of Safe owners.",
+						"_threshold": "Number of required confirmations for a Safe transaction.",
+						"data": "Data payload for optional delegate call.",
+						"fallbackHandler": "Handler for fallback calls to this contract",
+						"payment": "Value that should be paid",
+						"paymentReceiver": "Address that should receive the payment (or 0 if tx.origin)",
+						"paymentToken": "Token that should be used for the payment (0 is ETH)",
+						"to": "Contract address for optional delegate call."
+					}
+				},
+				"simulateAndRevert(address,bytes)": {
+					"details": "Performs a delegatecall on a targetContract in the context of self. Internally reverts execution to avoid side effects (making it static). This method reverts with data equal to `abi.encode(bool(success), bytes(response))`. Specifically, the `returndata` after a call to this method will be: `success:bool || response.length:uint256 || response:bytes`.",
+					"params": {
+						"calldataPayload": "Calldata that should be sent to the target contract (encoded method name and arguments).",
+						"targetContract": "Address of the contract containing the code to execute."
+					}
+				},
+				"swapOwner(address,address,address)": {
+					"details": "This can only be done via a Safe transaction.",
+					"params": {
+						"newOwner": "New owner address.",
+						"oldOwner": "Owner address to be replaced.",
+						"prevOwner": "Owner that pointed to the owner to be replaced in the linked list"
+					}
+				}
+			},
+			"title": "Safe - A multisignature wallet with support for confirmations using signed messages based on EIP-712.",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"addOwnerWithThreshold(address,uint256)": {
+					"notice": "Adds the owner `owner` to the Safe and updates the threshold to `_threshold`."
+				},
+				"approveHash(bytes32)": {
+					"notice": "Marks hash `hashToApprove` as approved."
+				},
+				"changeThreshold(uint256)": {
+					"notice": "Changes the threshold of the Safe to `_threshold`."
+				},
+				"checkNSignatures(bytes32,bytes,bytes,uint256)": {
+					"notice": "Checks whether the signature provided is valid for the provided data and hash. Reverts otherwise."
+				},
+				"checkSignatures(bytes32,bytes,bytes)": {
+					"notice": "Checks whether the signature provided is valid for the provided data and hash. Reverts otherwise."
+				},
+				"disableModule(address,address)": {
+					"notice": "Disables the module `module` for the Safe."
+				},
+				"enableModule(address)": {
+					"notice": "Enables the module `module` for the Safe."
+				},
+				"encodeTransactionData(address,uint256,bytes,uint8,uint256,uint256,uint256,address,address,uint256)": {
+					"notice": "Returns the pre-image of the transaction hash (see getTransactionHash)."
+				},
+				"execTransaction(address,uint256,bytes,uint8,uint256,uint256,uint256,address,address,bytes)": {
+					"notice": "Executes a `operation` {0: Call, 1: DelegateCall}} transaction to `to` with `value` (Native Currency)          and pays `gasPrice` * `gasLimit` in `gasToken` token to `refundReceiver`."
+				},
+				"execTransactionFromModule(address,uint256,bytes,uint8)": {
+					"notice": "Execute `operation` (0: Call, 1: DelegateCall) to `to` with `value` (Native Token)"
+				},
+				"execTransactionFromModuleReturnData(address,uint256,bytes,uint8)": {
+					"notice": "Execute `operation` (0: Call, 1: DelegateCall) to `to` with `value` (Native Token) and return data"
+				},
+				"getChainId()": {
+					"notice": "Returns the ID of the chain the contract is currently deployed on."
+				},
+				"getModulesPaginated(address,uint256)": {
+					"notice": "Returns an array of modules.         If all entries fit into a single page, the next pointer will be 0x1.         If another page is present, next will be the last element of the returned array."
+				},
+				"getOwners()": {
+					"notice": "Returns a list of Safe owners."
+				},
+				"getStorageAt(uint256,uint256)": {
+					"notice": "Reads `length` bytes of storage in the currents contract"
+				},
+				"getThreshold()": {
+					"notice": "Returns the number of required confirmations for a Safe transaction aka the threshold."
+				},
+				"getTransactionHash(address,uint256,bytes,uint8,uint256,uint256,uint256,address,address,uint256)": {
+					"notice": "Returns transaction hash to be signed by owners."
+				},
+				"isModuleEnabled(address)": {
+					"notice": "Returns if an module is enabled"
+				},
+				"isOwner(address)": {
+					"notice": "Returns if `owner` is an owner of the Safe."
+				},
+				"removeOwner(address,address,uint256)": {
+					"notice": "Removes the owner `owner` from the Safe and updates the threshold to `_threshold`."
+				},
+				"setFallbackHandler(address)": {
+					"notice": "Set Fallback Handler to `handler` for the Safe."
+				},
+				"setGuard(address)": {
+					"notice": "Set Transaction Guard `guard` for the Safe. Make sure you trust the guard."
+				},
+				"setup(address[],uint256,address,bytes,address,address,uint256,address)": {
+					"notice": "Sets an initial storage of the Safe contract."
+				},
+				"swapOwner(address,address,address)": {
+					"notice": "Replaces the owner `oldOwner` in the Safe with `newOwner`."
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Gnosis-Safe(copy)//Safe.sol": "Safe"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Gnosis-Safe(copy)//Safe.sol": {
+			"keccak256": "0x8a396d72f56af354064675edd83294932dd5a988821bed969fe36fe40f62482c",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://0105aff52983cb5c003df1f15e5b0c02b03c934d41970e15f8a437fe32b60434",
+				"dweb:/ipfs/QmX6nhZg9s4JctJfKr6HDqDUGj9DJ5y86BZ8uvhZMDvD3h"
+			]
+		},
+		"Gnosis-Safe(copy)/base/Executor.sol": {
+			"keccak256": "0x1acb7c3864e95e29af10a6a81d216010583faa7aa7c725bf9072fa7fb230b12a",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://2afb8b6a8f6973f60574ee4d67b2a084936af9f158bbcace10a8e8ac7d358dfb",
+				"dweb:/ipfs/QmQ375T2H4UMevsH6aZymc353YcKhvMBysEBMjdm6U9i97"
+			]
+		},
+		"Gnosis-Safe(copy)/base/FallbackManager.sol": {
+			"keccak256": "0xd89903030026a99f11b107f699426904937efd1a056b94f04c627a35ddbd3fb3",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://78ed94b567c3fed2e5853d1978132cec9e488c4e72bfd97d2eb176ed2826c1dd",
+				"dweb:/ipfs/QmZgKicimeQfDbmYZP5L91occHLyPB3s28t3qzsVGCXYZc"
+			]
+		},
+		"Gnosis-Safe(copy)/base/GuardManager.sol": {
+			"keccak256": "0x31c9f882cceaa8db1f02225fb59e4cdf265662144073677dc848cb53c71e11ba",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://56455fa132d7a85ee161c6dc09c8331e7779d908ba40bd7146d9a4743ed93f9a",
+				"dweb:/ipfs/QmYY6sGGs1uME4hKYRxxu5JwJEnmbHEt2oxyB53uiAeL8S"
+			]
+		},
+		"Gnosis-Safe(copy)/base/ModuleManager.sol": {
+			"keccak256": "0x64998bb86c4877d97f944ed7266be5717572377328fd7106974ff32a40903a29",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://43d49629d541484dd020b70a1e0b8dc35fb7ec767a687471920e8b00660cc4af",
+				"dweb:/ipfs/Qmf39SNREmQVixeapEY1sCvDM6rsp34p1vUta7KGTHBbW5"
+			]
+		},
+		"Gnosis-Safe(copy)/base/OwnerManager.sol": {
+			"keccak256": "0x647930d772dc2596f9cdfb4b06bf088a714594975cc87a036f0eb547c6f9fc6b",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://678ded3304c305cbaf85b3a7d0362b5f5e390ad95363dfa26b784e7a75240b44",
+				"dweb:/ipfs/QmR5HjtTQdTfTQtuBPsTCWc2JyCa1MruNbkygWkeww5i5E"
+			]
+		},
+		"Gnosis-Safe(copy)/common/Enum.sol": {
+			"keccak256": "0xde9a6a920f309dd16916812a921461927b34c412c3a6eb9bbca54f512d1911e2",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://ae5b7aba302be9ca878cbb3c028856614d851c21cbe040368dcf477b8a6981e8",
+				"dweb:/ipfs/QmWbT84jZQjLWf3y1mzRenJQ9AG4nXaovjX7bNQTHauijW"
+			]
+		},
+		"Gnosis-Safe(copy)/common/NativeCurrencyPaymentFallback.sol": {
+			"keccak256": "0x0c8f783fa5ca00af4b1bd1ff00c8679a749131de278cd104887ca01c3619561d",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://df7f4916877faa438aad5c34e604f4c46047b45284df7e653c93ef21a2cb3042",
+				"dweb:/ipfs/Qmb1SVyTEorWvTXurR9ZkUty5KYyWXjz9bwtEYi3V3nCXq"
+			]
+		},
+		"Gnosis-Safe(copy)/common/SecuredTokenTransfer.sol": {
+			"keccak256": "0x516066db0191c80ac8af2e8b4bd98d9004048306a19bfdbe1260d255c4266d83",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://df1a13a50f9eae024714bd25625ce479a0326bb96eade76bcbc9c88299eb108d",
+				"dweb:/ipfs/Qmf1CNWcdyeKHH9UrHSvUqkpuuDV5sns2xjQVui9C38FMp"
+			]
+		},
+		"Gnosis-Safe(copy)/common/SelfAuthorized.sol": {
+			"keccak256": "0x9a64f81996285241bb7caa904c3f4c4159f9500c956f5b3461893a50976365df",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://a82840f07028725e019dcde0bac199ab7b896df0d97175128a65014d5296a969",
+				"dweb:/ipfs/QmUoRJPzKz7Z23pMfTmvdua59FRWqpUfo9vnBMEn8YwAJp"
+			]
+		},
+		"Gnosis-Safe(copy)/common/SignatureDecoder.sol": {
+			"keccak256": "0x475b83c7b073b29099ca7f28ddb4891ebfdf7003b828bbab55b59090076cf1cc",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://4d0cc236078306dd5e6fb53e29ab253f0ace1ce4e10167beca3893145d81842a",
+				"dweb:/ipfs/QmNwXdomzVw7U6QWrMWrRE9k4vLZrB6Sfuq2pLpbS1yfcb"
+			]
+		},
+		"Gnosis-Safe(copy)/common/Singleton.sol": {
+			"keccak256": "0x54b64074c5b5ae8ceec8e3e855820fb867bcefa2e536431b79c3ed3bef355f4e",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://9a30ed05286bfd35ea4251f4d129eadf862ba0f44a587fc5bb6b76b045da645f",
+				"dweb:/ipfs/QmP43aHVRDb6x4mRCgrfWYWXuGE1qzMCH37x89NVQWQi4n"
+			]
+		},
+		"Gnosis-Safe(copy)/common/StorageAccessible.sol": {
+			"keccak256": "0x2fd69a10de6c48296076578930dad3f2a196ca26317bca3457350bd2aef05499",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://32be687e09077b54c4e589673fa783cce21aac567efe151b238f8d6111cca891",
+				"dweb:/ipfs/QmPJKzj6Ma6cb8ZHWTukWViqwvUoJhgUV3ziBGsgm5xbQx"
+			]
+		},
+		"Gnosis-Safe(copy)/external/SafeMath.sol": {
+			"keccak256": "0x3c07ae8096246acab76346695ac86d99f71a614770f61dcec893a0c342609a21",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://c361440878c35aaf11248b0b2e2debcb79c772cacd4272994b50c182ff6636f2",
+				"dweb:/ipfs/QmbBN2QccKtpwnYNweu76tTJnxwCAD4gPCAZJDRRPBk3gX"
+			]
+		},
+		"Gnosis-Safe(copy)/interfaces/IERC165.sol": {
+			"keccak256": "0x2d43a377f3a3fe0ee3f5e6c927cc5c0e4146c9179d47f77ff659d64af442484a",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://ad308261f6cea8a8351e98b06efcac9ee9dc139c469ace7c97e8e8efcab84e80",
+				"dweb:/ipfs/QmQ8wGTYAdVef5FbsDdkK1hgkRrS6w3nXeC3Q2fY75ui4S"
+			]
+		},
+		"Gnosis-Safe(copy)/interfaces/ISignatureValidator.sol": {
+			"keccak256": "0x021ebe7b326ebaac7de00618c19603899b0be50086942fc101be991ce096ba6a",
+			"license": "LGPL-3.0-only",
+			"urls": [
+				"bzz-raw://1b697349054fbabd25887d27034d82443f2679f8bf3e4ad982f8bdef310facef",
+				"dweb:/ipfs/QmVTmSVi9t5dyWAPPKyQNR8no25iQF1hPPk3NHyjkj3aYx"
+			]
+		}
+	},
+	"version": 1
+}

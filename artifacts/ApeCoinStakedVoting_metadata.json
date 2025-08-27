@@ -1,0 +1,278 @@
+{
+	"compiler": {
+		"version": "0.8.10+commit.fc410830"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_apeCoinStakingAddress",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_address",
+						"type": "address"
+					}
+				],
+				"name": "getVotes",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "renounceOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"author": "HorizenLabs",
+			"kind": "dev",
+			"methods": {
+				"constructor": {
+					"params": {
+						"_apeCoinStakingAddress": "The ApeCoinStaking contract being delegated to"
+					}
+				},
+				"getVotes(address)": {
+					"params": {
+						"_address": "The address to return votes for"
+					}
+				},
+				"owner()": {
+					"details": "Returns the address of the current owner."
+				},
+				"renounceOwnership()": {
+					"details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions anymore. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is only available to the owner."
+				},
+				"transferOwnership(address)": {
+					"details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+				}
+			},
+			"title": "Staked ApeCoin's Voting Contract",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"constructor": {
+					"notice": "Construct a new ApeCoinStakedVoting instance"
+				},
+				"getVotes(address)": {
+					"notice": "Returns a vote count across all pools in the ApeCoinStaking contract for a given address"
+				}
+			},
+			"notice": "Provides a comprehensive vote count across all pools in the ApeCoinStaking contract",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"ApeCoin(copy)//contracts/ApeCoinStakedVoting.sol": "ApeCoinStakedVoting"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"ApeCoin(copy)//contracts/ApeCoinStakedVoting.sol": {
+			"keccak256": "0x3dba8005faa226d2282f53b99be8e9768481a8d8a93065be52e128923c7fd904",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e393bab82d38f393758dfa5c5d69c10e7fec0919e9cbf01fc3edfacc8ed5fd60",
+				"dweb:/ipfs/QmUTXGj8bpqWJKj6zepHY36hqV8zVhdXA2QQMxNgnhDxcm"
+			]
+		},
+		"ApeCoin(copy)//contracts/ApeCoinStaking.sol": {
+			"keccak256": "0xeb096cd1e41437497d8ff64704e5e28c491b81e8dc10b651b8b978704bb8585b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://18b35ad33c1273bdb6e93a56759680894b74fd94c35af8bd4aaba4da57e5e86a",
+				"dweb:/ipfs/QmWu4oxyQ6U23n8QNQD4zQVHhZLhfM7UKb36prCh53xgnm"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/access/Ownable.sol": {
+			"keccak256": "0x19bb5c2308a618ea71d30921c09ac5bc31139ecd25b02fc4e96ee15e63c9d401",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://62091f936cbda818b914ededac181935e17550a224a3822175488fc1cb2cf2c0",
+				"dweb:/ipfs/QmfZ3V7nDHvSxWZq3BQ5vd3Ep3qrWFBSH7QDA9MKgnVsUQ"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/token/ERC20/IERC20.sol": {
+			"keccak256": "0x89e3766539bbbf78031edc726b90d3e41012d38c3791f62c3e3389f220e34669",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://64ce4098599963a666f3b0bb68074978a8c7a2cb7bd99d6f3bf36d8295ea849b",
+				"dweb:/ipfs/QmfCKdw4xqCaeViNKPj2sGxpoCBtQesM9yEKo2XP8k6xQB"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/token/ERC721/ERC721.sol": {
+			"keccak256": "0x4ae3fa81005af8a40f033eb96ecc927ed10b1c38f151c9a6d0eb6ac6dba1eb7a",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8d782c6785eccf01fc7cd5239ef2a1b4aaf595e7a6bd4e987f0c930f310c58b7",
+				"dweb:/ipfs/QmQDKX3nzgAiAAsYJA8HjAzvRqMfoyoCY8JkWRPrp7RNfs"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/token/ERC721/IERC721.sol": {
+			"keccak256": "0x1f75a850954dbfb9dc50dd38ef8a6e04183c09802a68c9f37d0d70d2a32547ab",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://97ecb0dafb2dec3e07e751272ed66cb240d349ce0125470e8ab42f0838f7ba01",
+				"dweb:/ipfs/Qmadj8siTw9At8q91AW8WM6Pcpq5GrDgrM11EDv5uUkxKA"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": {
+			"keccak256": "0xc030203fdf724ce655c7d903b6d3845bd682735f6d2c423210baff6f0934195a",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7ac5dc7ac16d536ccff873b1f033b7436b32bf2f76d89a9603c606bdd451152e",
+				"dweb:/ipfs/QmPiorEg6CwEBVuDd2XdgrAst87YycDqBBzTZJ4avDJFSD"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol": {
+			"keccak256": "0xe470eab8301f1830da9036f88210b803ad3cfb7d9a60c0de5f6d13783e5e98ad",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f750c5b0a7eddf4bf2470ef2526de3f5dd752f7a04f2938fe7423b18153f75d8",
+				"dweb:/ipfs/QmPeKg9Vzu1raDCkxf5KNU2159h6qoDD58emXCxEnb8qEJ"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/token/ERC721/extensions/IERC721Enumerable.sol": {
+			"keccak256": "0xee9434aa065aa28871ea32a663d3a380f34c321ea9d22eead5c1d6bc375529a0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://856a956bed2833a301b285117b55f41a32eb0f06a1b72e41ed13394854ec76b7",
+				"dweb:/ipfs/QmUKLQFWKcS65pcrg2XA7BFi9ENgnaQQsV51NHxS4srVTD"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": {
+			"keccak256": "0x68999715ac178c55e4ada26f3ec8b9a97e3c94243213056147a493b5e6e81f2c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://da4eb38b873ef32993e80f4d458c17136bdeba2db9059fec8289fb01630670d4",
+				"dweb:/ipfs/QmWMvmwWQc23fT3Lxhh4vnC67DZgeCF7EgYYq9UtLHLNvu"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/utils/Address.sol": {
+			"keccak256": "0x62a9848f337df538f461691a4453382a1953ac8b5a4ae2d35971c27e14894705",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://77809a91a9535027dd1c06c7736d5aa4fd3908b5623d4dd8096ca86319640033",
+				"dweb:/ipfs/QmZ4VVCnAirUkEvWzW1bc8KExhz7tHtEU6CyZfxZeG3v1U"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/utils/Context.sol": {
+			"keccak256": "0x8974de25dcddbf55f5ca56608cb7e897cfca2374cf7eb3b8356825c851c07aa4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://56425586ebfb9a2de1c37394d648f4e29ffc353d815182fe9fc6d0a23b6284c2",
+				"dweb:/ipfs/QmX93ETexLXuRt1VwRRcyc13yR8fjv6Ja5UbP4n4HM5R3n"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/utils/Strings.sol": {
+			"keccak256": "0x3edb7dd49fdfab34f68508aa0855a8332ed0a3e925f0a2e12806c47cb5ae7191",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8af8128ef3de4c92dc90c7846d9bf76dbd17a29f1ad6904c7cb47293fa2d5a91",
+				"dweb:/ipfs/QmVf516hGVg2bMfhgHzWPzgJTykbnYfxLNPc3S1g6tUPh3"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/utils/introspection/ERC165.sol": {
+			"keccak256": "0x6a078915afac8af329e70d9e8c4f5577c90885803cb39c45e49b1c2f7cd6c3f9",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1abb6e24f4d575659a3e55c5fe0091517441621d95bd322711b082229c212ae6",
+				"dweb:/ipfs/QmYAUYYRMDMLTNh6x2hv3jTCKgupxhrwydEj3xJeRMU6eb"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+			"keccak256": "0x52d8bcd61a37d492581d21275e40d072c546238a84570d4adc70539c2bb43942",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://93ad5d96ffe4ace797183a7ec6fa44ec3e098fa695fc9ef9ff34f80d05c4b7f6",
+				"dweb:/ipfs/QmX8xaakpMhhwkvYTH4CsLZQ1Emtcp632zFM6Jbkzxa83K"
+			]
+		},
+		"ApeCoin/@openzeppelin/contracts/utils/math/SafeCast.sol": {
+			"keccak256": "0x11fe94b08996574eee024506a06dff902ba089e066bf92cc7090b433f51f6c8a",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0d33c2c73516fce9502f274b2d28f11554e38d4708f216246cc225f61d9f5a03",
+				"dweb:/ipfs/QmVeChkKqjxgLX7o1v44RmCTkt1JMEGcahfbSkEqir6be8"
+			]
+		}
+	},
+	"version": 1
+}

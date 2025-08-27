@@ -1,0 +1,1174 @@
+{
+	"compiler": {
+		"version": "0.8.4+commit.c7e474f2"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "Create2Error",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "CreateError",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newController",
+						"type": "address"
+					}
+				],
+				"name": "InvalidNewController",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "accountsLength",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "allocationsLength",
+						"type": "uint256"
+					}
+				],
+				"name": "InvalidSplit__AccountsAndAllocationsMismatch",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "index",
+						"type": "uint256"
+					}
+				],
+				"name": "InvalidSplit__AccountsOutOfOrder",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "index",
+						"type": "uint256"
+					}
+				],
+				"name": "InvalidSplit__AllocationMustBePositive",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint32",
+						"name": "allocationsSum",
+						"type": "uint32"
+					}
+				],
+				"name": "InvalidSplit__InvalidAllocationsSum",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint32",
+						"name": "distributorFee",
+						"type": "uint32"
+					}
+				],
+				"name": "InvalidSplit__InvalidDistributorFee",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "hash",
+						"type": "bytes32"
+					}
+				],
+				"name": "InvalidSplit__InvalidHash",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "accountsLength",
+						"type": "uint256"
+					}
+				],
+				"name": "InvalidSplit__TooFewAccounts",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					}
+				],
+				"name": "Unauthorized",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "CancelControlTransfer",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousController",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newController",
+						"type": "address"
+					}
+				],
+				"name": "ControlTransfer",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "CreateSplit",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "contract ERC20",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "distributorAddress",
+						"type": "address"
+					}
+				],
+				"name": "DistributeERC20",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "distributorAddress",
+						"type": "address"
+					}
+				],
+				"name": "DistributeETH",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newPotentialController",
+						"type": "address"
+					}
+				],
+				"name": "InitiateControlTransfer",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "UpdateSplit",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "ethAmount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "contract ERC20[]",
+						"name": "tokens",
+						"type": "address[]"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256[]",
+						"name": "tokenAmounts",
+						"type": "uint256[]"
+					}
+				],
+				"name": "Withdrawal",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "PERCENTAGE_SCALE",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "acceptControl",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "cancelControlTransfer",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "accounts",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint32[]",
+						"name": "percentAllocations",
+						"type": "uint32[]"
+					},
+					{
+						"internalType": "uint32",
+						"name": "distributorFee",
+						"type": "uint32"
+					},
+					{
+						"internalType": "address",
+						"name": "controller",
+						"type": "address"
+					}
+				],
+				"name": "createSplit",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"internalType": "contract ERC20",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "address[]",
+						"name": "accounts",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint32[]",
+						"name": "percentAllocations",
+						"type": "uint32[]"
+					},
+					{
+						"internalType": "uint32",
+						"name": "distributorFee",
+						"type": "uint32"
+					},
+					{
+						"internalType": "address",
+						"name": "distributorAddress",
+						"type": "address"
+					}
+				],
+				"name": "distributeERC20",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"internalType": "address[]",
+						"name": "accounts",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint32[]",
+						"name": "percentAllocations",
+						"type": "uint32[]"
+					},
+					{
+						"internalType": "uint32",
+						"name": "distributorFee",
+						"type": "uint32"
+					},
+					{
+						"internalType": "address",
+						"name": "distributorAddress",
+						"type": "address"
+					}
+				],
+				"name": "distributeETH",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "getController",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"internalType": "contract ERC20",
+						"name": "token",
+						"type": "address"
+					}
+				],
+				"name": "getERC20Balance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "getETHBalance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "getHash",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "getNewPotentialController",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"name": "makeSplitImmutable",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "accounts",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint32[]",
+						"name": "percentAllocations",
+						"type": "uint32[]"
+					},
+					{
+						"internalType": "uint32",
+						"name": "distributorFee",
+						"type": "uint32"
+					}
+				],
+				"name": "predictImmutableSplitAddress",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "newController",
+						"type": "address"
+					}
+				],
+				"name": "transferControl",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"internalType": "contract ERC20",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "address[]",
+						"name": "accounts",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint32[]",
+						"name": "percentAllocations",
+						"type": "uint32[]"
+					},
+					{
+						"internalType": "uint32",
+						"name": "distributorFee",
+						"type": "uint32"
+					},
+					{
+						"internalType": "address",
+						"name": "distributorAddress",
+						"type": "address"
+					}
+				],
+				"name": "updateAndDistributeERC20",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"internalType": "address[]",
+						"name": "accounts",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint32[]",
+						"name": "percentAllocations",
+						"type": "uint32[]"
+					},
+					{
+						"internalType": "uint32",
+						"name": "distributorFee",
+						"type": "uint32"
+					},
+					{
+						"internalType": "address",
+						"name": "distributorAddress",
+						"type": "address"
+					}
+				],
+				"name": "updateAndDistributeETH",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "split",
+						"type": "address"
+					},
+					{
+						"internalType": "address[]",
+						"name": "accounts",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint32[]",
+						"name": "percentAllocations",
+						"type": "uint32[]"
+					},
+					{
+						"internalType": "uint32",
+						"name": "distributorFee",
+						"type": "uint32"
+					}
+				],
+				"name": "updateSplit",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "walletImplementation",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "withdrawETH",
+						"type": "uint256"
+					},
+					{
+						"internalType": "contract ERC20[]",
+						"name": "tokens",
+						"type": "address[]"
+					}
+				],
+				"name": "withdraw",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
+		"devdoc": {
+			"author": "0xSplits <will@0xSplits.xyz>",
+			"details": "Split recipients, ownerships, and keeper fees are stored onchain as calldata & re-passed as args / validated via hashing when needed. Each split gets its own address & proxy for maximum composability with other contracts onchain. For these proxies, we extended EIP-1167 Minimal Proxy Contract to avoid `DELEGATECALL` inside `receive()` to accept hard gas-capped `sends` & `transfers`.",
+			"errors": {
+				"InvalidNewController(address)": [
+					{
+						"params": {
+							"newController": "Invalid new controller"
+						}
+					}
+				],
+				"InvalidSplit__AccountsAndAllocationsMismatch(uint256,uint256)": [
+					{
+						"params": {
+							"accountsLength": "Length of accounts array",
+							"allocationsLength": "Length of percentAllocations array"
+						}
+					}
+				],
+				"InvalidSplit__AccountsOutOfOrder(uint256)": [
+					{
+						"params": {
+							"index": "Index of out-of-order account"
+						}
+					}
+				],
+				"InvalidSplit__AllocationMustBePositive(uint256)": [
+					{
+						"params": {
+							"index": "Index of zero percentAllocation"
+						}
+					}
+				],
+				"InvalidSplit__InvalidAllocationsSum(uint32)": [
+					{
+						"params": {
+							"allocationsSum": "Sum of percentAllocations array"
+						}
+					}
+				],
+				"InvalidSplit__InvalidDistributorFee(uint32)": [
+					{
+						"params": {
+							"distributorFee": "Invalid distributorFee amount"
+						}
+					}
+				],
+				"InvalidSplit__InvalidHash(bytes32)": [
+					{
+						"params": {
+							"hash": "Invalid hash"
+						}
+					}
+				],
+				"InvalidSplit__TooFewAccounts(uint256)": [
+					{
+						"params": {
+							"accountsLength": "Length of accounts array"
+						}
+					}
+				],
+				"Unauthorized(address)": [
+					{
+						"params": {
+							"sender": "Transaction sender"
+						}
+					}
+				]
+			},
+			"kind": "dev",
+			"methods": {
+				"acceptControl(address)": {
+					"params": {
+						"split": "Address of mutable split to accept control transfer for"
+					}
+				},
+				"cancelControlTransfer(address)": {
+					"params": {
+						"split": "Address of mutable split to cancel control transfer for"
+					}
+				},
+				"createSplit(address[],uint32[],uint32,address)": {
+					"params": {
+						"accounts": "Ordered, unique list of addresses with ownership in the split",
+						"controller": "Controlling address (0x0 if immutable)",
+						"distributorFee": "Keeper fee paid by split to cover gas costs of distribution",
+						"percentAllocations": "Percent allocations associated with each address"
+					},
+					"returns": {
+						"split": "Address of newly created split"
+					}
+				},
+				"distributeERC20(address,address,address[],uint32[],uint32,address)": {
+					"details": "`accounts`, `percentAllocations`, and `distributorFee` are verified by hashing  & comparing to the hash in storage associated with split `split`pernicious ERC20s may cause overflow in this function inside  _scaleAmountByPercentage, but results do not affect ETH & other ERC20 balances",
+					"params": {
+						"accounts": "Ordered, unique list of addresses with ownership in the split",
+						"distributorAddress": "Address to pay `distributorFee` to",
+						"distributorFee": "Keeper fee paid by split to cover gas costs of distribution",
+						"percentAllocations": "Percent allocations associated with each address",
+						"split": "Address of split to distribute balance for",
+						"token": "Address of ERC20 to distribute balance for"
+					}
+				},
+				"distributeETH(address,address[],uint32[],uint32,address)": {
+					"details": "`accounts`, `percentAllocations`, and `distributorFee` are verified by hashing  & comparing to the hash in storage associated with split `split`",
+					"params": {
+						"accounts": "Ordered, unique list of addresses with ownership in the split",
+						"distributorAddress": "Address to pay `distributorFee` to",
+						"distributorFee": "Keeper fee paid by split to cover gas costs of distribution",
+						"percentAllocations": "Percent allocations associated with each address",
+						"split": "Address of split to distribute balance for"
+					}
+				},
+				"getController(address)": {
+					"params": {
+						"split": "Split to return controller for"
+					},
+					"returns": {
+						"_0": "Split's controller"
+					}
+				},
+				"getERC20Balance(address,address)": {
+					"params": {
+						"account": "Account to return ERC20 `token` balance for",
+						"token": "Token to return balance for"
+					},
+					"returns": {
+						"_0": "Account's balance of `token`"
+					}
+				},
+				"getETHBalance(address)": {
+					"params": {
+						"account": "Account to return ETH balance for"
+					},
+					"returns": {
+						"_0": "Account's balance of ETH"
+					}
+				},
+				"getHash(address)": {
+					"params": {
+						"split": "Split to return hash for"
+					},
+					"returns": {
+						"_0": "Split's hash"
+					}
+				},
+				"getNewPotentialController(address)": {
+					"params": {
+						"split": "Split to return newPotentialController for"
+					},
+					"returns": {
+						"_0": "Split's newPotentialController"
+					}
+				},
+				"makeSplitImmutable(address)": {
+					"params": {
+						"split": "Address of mutable split to turn immutable"
+					}
+				},
+				"predictImmutableSplitAddress(address[],uint32[],uint32)": {
+					"params": {
+						"accounts": "Ordered, unique list of addresses with ownership in the split",
+						"distributorFee": "Keeper fee paid by split to cover gas costs of distribution",
+						"percentAllocations": "Percent allocations associated with each address"
+					},
+					"returns": {
+						"split": "Predicted address of such an immutable split"
+					}
+				},
+				"transferControl(address,address)": {
+					"details": "Two-step control transfer inspired by [dharma](https://github.com/dharma-eng/dharma-smart-wallet/blob/master/contracts/helpers/TwoStepOwnable.sol)",
+					"params": {
+						"newController": "Address to begin transferring control to",
+						"split": "Address of mutable split to transfer control for"
+					}
+				},
+				"updateAndDistributeERC20(address,address,address[],uint32[],uint32,address)": {
+					"details": "only callable by SplitControllerpernicious ERC20s may cause overflow in this function inside  _scaleAmountByPercentage, but results do not affect ETH & other ERC20 balances",
+					"params": {
+						"accounts": "Ordered, unique list of addresses with ownership in the split",
+						"distributorAddress": "Address to pay `distributorFee` to",
+						"distributorFee": "Keeper fee paid by split to cover gas costs of distribution",
+						"percentAllocations": "Percent allocations associated with each address",
+						"split": "Address of split to distribute balance for",
+						"token": "Address of ERC20 to distribute balance for"
+					}
+				},
+				"updateAndDistributeETH(address,address[],uint32[],uint32,address)": {
+					"details": "only callable by SplitController",
+					"params": {
+						"accounts": "Ordered, unique list of addresses with ownership in the split",
+						"distributorAddress": "Address to pay `distributorFee` to",
+						"distributorFee": "Keeper fee paid by split to cover gas costs of distribution",
+						"percentAllocations": "Percent allocations associated with each address",
+						"split": "Address of split to distribute balance for"
+					}
+				},
+				"updateSplit(address,address[],uint32[],uint32)": {
+					"params": {
+						"accounts": "Ordered, unique list of addresses with ownership in the split",
+						"distributorFee": "Keeper fee paid by split to cover gas costs of distribution",
+						"percentAllocations": "Percent allocations associated with each address",
+						"split": "Address of mutable split to update"
+					}
+				},
+				"withdraw(address,uint256,address[])": {
+					"params": {
+						"account": "Address to withdraw on behalf of",
+						"tokens": "Addresses of ERC20s to withdraw",
+						"withdrawETH": "Withdraw all ETH if nonzero"
+					}
+				}
+			},
+			"title": "SplitMain",
+			"version": 1
+		},
+		"userdoc": {
+			"errors": {
+				"Create2Error()": [
+					{
+						"notice": "create2 opcode failed"
+					}
+				],
+				"CreateError()": [
+					{
+						"notice": "create opcode failed"
+					}
+				],
+				"InvalidNewController(address)": [
+					{
+						"notice": "Invalid new controlling address `newController` for mutable split"
+					}
+				],
+				"InvalidSplit__AccountsAndAllocationsMismatch(uint256,uint256)": [
+					{
+						"notice": "Array lengths of accounts & percentAllocations don't match (`accountsLength` != `allocationsLength`)"
+					}
+				],
+				"InvalidSplit__AccountsOutOfOrder(uint256)": [
+					{
+						"notice": "Invalid accounts ordering at `index`"
+					}
+				],
+				"InvalidSplit__AllocationMustBePositive(uint256)": [
+					{
+						"notice": "Invalid percentAllocation of zero at `index`"
+					}
+				],
+				"InvalidSplit__InvalidAllocationsSum(uint32)": [
+					{
+						"notice": "Invalid percentAllocations sum `allocationsSum` must equal `PERCENTAGE_SCALE`"
+					}
+				],
+				"InvalidSplit__InvalidDistributorFee(uint32)": [
+					{
+						"notice": "Invalid distributorFee `distributorFee` cannot be greater than 10% (1e5)"
+					}
+				],
+				"InvalidSplit__InvalidHash(bytes32)": [
+					{
+						"notice": "Invalid hash `hash` from split data (accounts, percentAllocations, distributorFee)"
+					}
+				],
+				"InvalidSplit__TooFewAccounts(uint256)": [
+					{
+						"notice": "Invalid number of accounts `accountsLength`, must have at least 2"
+					}
+				],
+				"Unauthorized(address)": [
+					{
+						"notice": "Unauthorized sender `sender`"
+					}
+				]
+			},
+			"events": {
+				"CancelControlTransfer(address)": {
+					"notice": "emitted after each canceled split control transfer"
+				},
+				"ControlTransfer(address,address,address)": {
+					"notice": "emitted after each successful split control transfer"
+				},
+				"CreateSplit(address)": {
+					"notice": "emitted after each successful split creation"
+				},
+				"DistributeERC20(address,address,uint256,address)": {
+					"notice": "emitted after each successful ERC20 balance split"
+				},
+				"DistributeETH(address,uint256,address)": {
+					"notice": "emitted after each successful ETH balance split"
+				},
+				"InitiateControlTransfer(address,address)": {
+					"notice": "emitted after each initiated split control transfer"
+				},
+				"UpdateSplit(address)": {
+					"notice": "emitted after each successful split update"
+				},
+				"Withdrawal(address,uint256,address[],uint256[])": {
+					"notice": "emitted after each successful withdrawal"
+				}
+			},
+			"kind": "user",
+			"methods": {
+				"PERCENTAGE_SCALE()": {
+					"notice": "constant to scale uints into percentages (1e6 == 100%)"
+				},
+				"acceptControl(address)": {
+					"notice": "Accepts transfer of the controlling address of mutable split `split`"
+				},
+				"cancelControlTransfer(address)": {
+					"notice": "Cancels transfer of the controlling address of mutable split `split`"
+				},
+				"constructor": {
+					"notice": "CONSTRUCTOR"
+				},
+				"createSplit(address[],uint32[],uint32,address)": {
+					"notice": "Creates a new split with recipients `accounts` with ownerships `percentAllocations`, a keeper fee for splitting of `distributorFee` and the controlling address `controller`"
+				},
+				"distributeERC20(address,address,address[],uint32[],uint32,address)": {
+					"notice": "Distributes the ERC20 `token` balance for split `split`"
+				},
+				"distributeETH(address,address[],uint32[],uint32,address)": {
+					"notice": "Distributes the ETH balance for split `split`"
+				},
+				"getController(address)": {
+					"notice": "Returns the current controller of split `split`"
+				},
+				"getERC20Balance(address,address)": {
+					"notice": "Returns the ERC20 balance of token `token` for account `account`"
+				},
+				"getETHBalance(address)": {
+					"notice": "Returns the current ETH balance of account `account`"
+				},
+				"getHash(address)": {
+					"notice": "Returns the current hash of split `split`"
+				},
+				"getNewPotentialController(address)": {
+					"notice": "Returns the current newPotentialController of split `split`"
+				},
+				"makeSplitImmutable(address)": {
+					"notice": "Turns mutable split `split` immutable"
+				},
+				"predictImmutableSplitAddress(address[],uint32[],uint32)": {
+					"notice": "Predicts the address for an immutable split created with recipients `accounts` with ownerships `percentAllocations` and a keeper fee for splitting of `distributorFee`"
+				},
+				"transferControl(address,address)": {
+					"notice": "Begins transfer of the controlling address of mutable split `split` to `newController`"
+				},
+				"updateAndDistributeERC20(address,address,address[],uint32[],uint32,address)": {
+					"notice": "Updates & distributes the ERC20 `token` balance for split `split`"
+				},
+				"updateAndDistributeETH(address,address[],uint32[],uint32,address)": {
+					"notice": "Updates & distributes the ETH balance for split `split`"
+				},
+				"updateSplit(address,address[],uint32[],uint32)": {
+					"notice": "Updates an existing split with recipients `accounts` with ownerships `percentAllocations` and a keeper fee for splitting of `distributorFee`"
+				},
+				"walletImplementation()": {
+					"notice": "address of wallet implementation for split proxies"
+				},
+				"withdraw(address,uint256,address[])": {
+					"notice": "Withdraw ETH &/ ERC20 balances for account `account`"
+				}
+			},
+			"notice": "A composable and gas-efficient protocol for deploying splitter contracts.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"0xSplits(copy)//SplitMain.sol": "SplitMain"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"0xSplits(copy)//SplitMain.sol": {
+			"keccak256": "0xbf7a792454326c46d8daad8ac49e037fc2529e643fb2d8f6fd77577cd151833e",
+			"license": "GPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://ab21b524a043d844b99169b743415af4939c5b3d5624b876c4d41eb093fec998",
+				"dweb:/ipfs/QmRDC69SDUrdZGxfHw1azd281w1vdQwY2JNqGX7nsi1Pox"
+			]
+		},
+		"0xSplits(copy)/SplitWallet.sol": {
+			"keccak256": "0x2868c112c884c8f9465ecaccd20ba5b96f742da1672e93dc66ff451e85c4a207",
+			"license": "GPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://1313bbde481cb00ef7037b3ea4c299d1b8197b0dfd59a0edd4fb787388004bb1",
+				"dweb:/ipfs/QmNrae7AUMhJUCn8JHDRDcLLNRpZmnFa4ER1FCMnGAiJEx"
+			]
+		},
+		"0xSplits(copy)/interfaces/ISplitMain.sol": {
+			"keccak256": "0x285491b68556f5ba2d6424f94f737fdd03ac952dc7c015d65ef642692c8c8197",
+			"license": "GPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://8085f9447834268f789c2420e860c973a48ba82d0b7103e3baa5e55be8d0c622",
+				"dweb:/ipfs/QmSd8E9nBfFF2L79wp7HCtcAsfP3siBRpY4DbzrAgvTtXQ"
+			]
+		},
+		"0xSplits(copy)/libraries/Clones.sol": {
+			"keccak256": "0x3b629edb5133fdce8d9f96f8dca973cbdbec05f5647a61d957147b85906d6355",
+			"license": "GPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://08212b8dc5df6dc038b3652ced08832889a3f2a8014f24968864731fd1ea5067",
+				"dweb:/ipfs/QmdTuRPRz72MyWNfBVFuSF6tPszDT3wNZ31HnT9hRRiqVB"
+			]
+		},
+		"0xSplits/@rari-capital/solmate/src/tokens/ERC20.sol": {
+			"keccak256": "0x3491299712cbab2ec717fe26868ed1bbf09ecb9a93aa84fb279a7d302705806a",
+			"license": "AGPL-3.0-only",
+			"urls": [
+				"bzz-raw://a2b6e4df451a4f86ab23ced18c4d3074b3dc4721f5440705f80f4916f5bb0840",
+				"dweb:/ipfs/QmPRiceowrdxTEYL21scFKc8Fc8zRDDFYyUbx9wSwsPuVy"
+			]
+		},
+		"0xSplits/@rari-capital/solmate/src/utils/SafeTransferLib.sol": {
+			"keccak256": "0x9e5ea55dd1371263617dee46800c856ee577a97ee3775378eedbbb954827b658",
+			"license": "AGPL-3.0-only",
+			"urls": [
+				"bzz-raw://476a70ca7801c9dfaae94950c2cdd860e5704797e373f5b729d0704313e5a0f4",
+				"dweb:/ipfs/QmahFhsCBAUMerfazbr2KzYK7ZjwazXGJiAHVSzesb2pCi"
+			]
+		}
+	},
+	"version": 1
+}
